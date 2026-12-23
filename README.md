@@ -54,7 +54,7 @@ flowchart LR
 | Scripts | Node and Bash | Validation, smoke tests, eval log, data pull |
 
 ## Prompt
-[agent/prompt.md](agent/prompt.md). Welcome line: [agent/welcome_message.txt](agent/welcome_message.txt).
+English: [agent/prompt.md](agent/prompt.md). Hindi: [agent/prompt.hi.md](agent/prompt.hi.md). Welcome line: [agent/welcome_message.txt](agent/welcome_message.txt).
 
 ## Tools
 | Tool | Call | When | JSON |

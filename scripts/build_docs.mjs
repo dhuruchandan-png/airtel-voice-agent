@@ -11,6 +11,7 @@ writeFileSync('eval/eval_set.md', '# Eval set (generated from eval_set.json)\n\n
 
 mkdirSync('one_pager', { recursive: true });
 cpSync('agent/prompt.md', 'one_pager/prompt.md');
+cpSync('agent/prompt.hi.md', 'one_pager/prompt.hi.md');
 cpSync('agent/handoff.md', 'one_pager/handoff.md');
 cpSync('agent/hangup_prompt.txt', 'one_pager/hangup_prompt.txt');
 cpSync('agent/bolna_setup.md', 'one_pager/agent.md');

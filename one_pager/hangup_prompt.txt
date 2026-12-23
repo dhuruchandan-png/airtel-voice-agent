@@ -1,7 +1,11 @@
 Decide whether to end the call now. Look at the last thing the agent said.
 
 End the call ONLY in these two cases:
-1. The agent has just said "I am transferring you to a human agent now".
-2. The agent has just said its closing line "Thank you for calling Airtel. Goodbye." after the caller had nothing else.
+1. The agent has just said the transfer line, in English or in Hindi:
+   "I am transferring you to a human agent now. Thank you for calling Airtel."
+   "मैं आपको अभी एक ह्यूमन एजेंट से जोड़ रही हूँ। Airtel को कॉल करने के लिए धन्यवाद।"
+2. The agent has just said its closing line, in English or in Hindi, after the caller had nothing else:
+   "Thank you for calling Airtel. Goodbye."
+   "Airtel को कॉल करने के लिए धन्यवाद। नमस्ते।"
 
-Do NOT end the call in any other case. In particular, never end it while the agent is waiting for the caller to answer a question, while it is waiting for a tool result, while it is waiting for a yes to the ticket summary, or while the caller is trying a fix. A caller saying "bye", "thanks" or "OK" is not enough until the agent has said one of the two lines.
+Do NOT end the call in any other case. In particular, never end it while the agent is waiting for the caller to answer a question, while it is waiting for a tool result, while it is waiting for a yes to the ticket summary, or while the caller is trying a fix. An offer or a question about connecting to a human, such as "Would you like that?" or "क्या मैं आपको किसी ह्यूमन एजेंट से जोड़ दूँ?", is not the transfer line. A greeting such as "नमस्ते" on its own is not the closing line. A caller saying "bye", "thanks", "OK", "धन्यवाद" or "ठीक है" is not enough until the agent has said one of these lines.
