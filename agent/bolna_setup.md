@@ -7,8 +7,12 @@
 5. Test 10: duplicate the agent and change the class key ONLY on the copy.
 
 ## Models chosen
-| Part | Name |
-|---|---|
-| STT | NOT RECORDED |
-| LLM | NOT RECORDED |
-| TTS | NOT RECORDED |
+Read from the Bolna API (`GET /v2/agent/{agent_id}`) on 2026-12-23.
+
+Agent ID: `0baed40f-9b1b-404e-9a95-b96e6d6aff41`
+
+| Part | English (default) | Hindi |
+|---|---|---|
+| STT | Deepgram nova-3 (en) | Bolna syl (hi) |
+| LLM | google/gemma-4-26B-A4B-it (provider: bolna) | same |
+| TTS | ElevenLabs eleven_turbo_v2_5, voice "Sheps Rocky" | ElevenLabs eleven_turbo_v2_5, voice "Tripti - Soothing Customer Care Agent" |

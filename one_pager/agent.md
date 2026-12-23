@@ -1,0 +1,18 @@
+# Bolna setup
+
+1. Agent Studio: paste `welcome_message.txt` and `prompt.md`.
+2. Tools tab > Write manually > paste one JSON > Save. Repeat for `tools/01` to `tools/04`.
+3. Add Transfer Call (see `transfer.md`).
+4. Languages tab: English and Hindi.
+5. Test 10: duplicate the agent and change the class key ONLY on the copy.
+
+## Models chosen
+Read from the Bolna API (`GET /v2/agent/{agent_id}`) on 2026-12-23.
+
+Agent ID: `0baed40f-9b1b-404e-9a95-b96e6d6aff41`
+
+| Part | English (default) | Hindi |
+|---|---|---|
+| STT | Deepgram nova-3 (en) | Bolna syl (hi) |
+| LLM | google/gemma-4-26B-A4B-it (provider: bolna) | same |
+| TTS | ElevenLabs eleven_turbo_v2_5, voice "Sheps Rocky" | ElevenLabs eleven_turbo_v2_5, voice "Tripti - Soothing Customer Care Agent" |

@@ -12,6 +12,7 @@ writeFileSync('eval/eval_set.md', '# Eval set (generated from eval_set.json)\n\n
 mkdirSync('one_pager', { recursive: true });
 cpSync('agent/prompt.md', 'one_pager/prompt.md');
 cpSync('agent/transfer.md', 'one_pager/transfer.md');
+cpSync('agent/bolna_setup.md', 'one_pager/agent.md');
 cpSync('agent/tools', 'one_pager/tools', { recursive: true });
 const ran = set.filter((c) => results[c.id].status !== 'not_run');
 const passed = ran.filter((c) => results[c.id].status === 'PASS').length;
@@ -30,6 +31,8 @@ const turns = csv('data/turn_latency.csv').map((t) => Number(t.sum_ms_approx)).f
 const median = turns.length ? Math.round((turns[(turns.length - 1) >> 1] + turns[turns.length >> 1]) / 2) : null;
 const official = Object.values(results).filter((r) => r.median_turn_ms || r.worst_turn_ms);
 const cost = (key) => (calls.length ? `Rs ${(calls.reduce((s, c) => s + Number(c[key]), 0) / calls.length).toFixed(2)}` : 'not measured yet');
+const { humanCostPerCallInr: human, humanCostLowInr: low } = read('web/src/config.json');
+const saving = (h) => (calls.length ? `Rs ${(h - calls.reduce((s, c) => s + Number(c.total_inr), 0) / calls.length).toFixed(2)}` : `₹${h} minus agent cost (not measured yet)`);
 writeFileSync('one_pager/latency_cost.md', `# Latency and cost
 
 ## Latency
@@ -44,6 +47,11 @@ ${official.length ? table(['ID', 'Median ms', 'Worst ms'], official.map((r) => [
 ## Cost per call
 Average of ${calls.length} calls from Bolna cost_breakdown (US cents), at Rs 92 per dollar (the rate implied by Bolna's price page: 4 cents = Rs 3.68).
 
-${table(['Part', 'Cost'], [['STT', cost('transcriber_inr')], ['LLM', cost('llm_inr')], ['TTS', cost('synthesizer_inr')], ['Telephony', cost('network_inr')], ['Platform', cost('platform_inr')], ['Total', cost('total_inr')], ['Human agent', 'NOT GIVEN']])}
+${table(['Part', 'Cost'], [['STT', cost('transcriber_inr')], ['LLM', cost('llm_inr')], ['TTS', cost('synthesizer_inr')], ['Telephony', cost('network_inr')], ['Platform', cost('platform_inr')], ['Total', cost('total_inr')]])}
+
+## Against a human (estimate)
+Human call: about ₹${human} (**estimate**): vendor rate of ₹25–30 per productive minute × about 4 minutes per call (source: edesy, as used in the pitch deck; not independently checked). The deck's low case is ₹${low}.
+
+${table(['Human call costs (estimate)', 'Saving per call'], [human, low].map((h) => [`₹${h}`, saving(h)]))}
 `);
 console.log('latency_cost built');

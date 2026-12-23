@@ -20,4 +20,11 @@ Average of 0 calls from Bolna cost_breakdown (US cents), at Rs 92 per dollar (th
 | Telephony | not measured yet |
 | Platform | not measured yet |
 | Total | not measured yet |
-| Human agent | NOT GIVEN |
+
+## Against a human (estimate)
+Human call: about ₹100 (**estimate**): vendor rate of ₹25–30 per productive minute × about 4 minutes per call (source: edesy, as used in the pitch deck; not independently checked). The deck's low case is ₹25.
+
+| Human call costs (estimate) | Saving per call |
+| --- | --- |
+| ₹100 | ₹100 minus agent cost (not measured yet) |
+| ₹25 | ₹25 minus agent cost (not measured yet) |

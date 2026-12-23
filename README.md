@@ -10,6 +10,7 @@ An inbound caller's home internet or mobile data has stopped. The agent, Asha, v
 - Web call: not set yet
 - Test phone number: not set yet
 - One-pager: [one_pager/](one_pager/)
+- Bolna agent ID: `0baed40f-9b1b-404e-9a95-b96e6d6aff41`
 
 ## Components
 ```mermaid
@@ -44,7 +45,10 @@ flowchart LR
 | Part | Choice | Why |
 |---|---|---|
 | Voice | Bolna | Required by the case; runs STT, LLM, TTS, tools and transfer |
-| STT, LLM, TTS | NOT RECORDED | see [agent/bolna_setup.md](agent/bolna_setup.md) |
+| STT | English: Deepgram nova-3. Hindi: Bolna syl | As configured on the agent |
+| LLM | google/gemma-4-26B-A4B-it (provider: bolna) | As configured on the agent |
+| TTS | ElevenLabs eleven_turbo_v2_5 (English voice "Sheps Rocky", Hindi voice "Tripti") | As configured on the agent |
+| Languages | English (default), Hindi | Read from the agent config |
 | Data | Mesa mock API | Required by the case |
 | Console | Vite, React, TypeScript, Tailwind on GitHub Pages | Static, no backend; outside the live call path |
 | Scripts | Node and Bash | Validation, smoke tests, eval log, data pull |
@@ -79,7 +83,16 @@ node scripts/build_docs.mjs
 The numbers in the first command are placeholders: type the real ones from Call History.
 
 ## Latency and cost
-[one_pager/latency_cost.md](one_pager/latency_cost.md). Nothing is measured yet. Human cost per call: NOT GIVEN.
+[one_pager/latency_cost.md](one_pager/latency_cost.md). No call is measured yet, so the agent cost per call is unknown.
+
+Human cost per call (**estimate**): about ₹100, from a vendor rate of ₹25–30 per productive minute × about 4 minutes per call (source: edesy, as used in the pitch deck; not independently checked).
+
+| Human call costs (estimate) | Saving per call |
+|---|---|
+| ₹100 | ₹100 minus the measured agent cost |
+| ₹25 (the deck's low case) | ₹25 minus the measured agent cost |
+
+If the agent costs more per call than the human figure, there is no saving.
 
 ## Limits
 - Mock data only.

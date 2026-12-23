@@ -1,7 +1,8 @@
 {
-  "agentId": "",
+  "agentId": "0baed40f-9b1b-404e-9a95-b96e6d6aff41",
   "publicKey": "",
   "phone": "",
-  "humanCostPerCallInr": null,
-  "humanCostSource": ""
+  "humanCostPerCallInr": 100,
+  "humanCostSource": "estimate: vendor rate of ₹25–30 per productive minute × about 4 minutes per call (source: edesy)",
+  "humanCostLowInr": 25
 }

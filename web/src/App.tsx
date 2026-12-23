@@ -112,7 +112,12 @@ function Cost() {
     ['Median turn latency', med === null ? 'not measured yet' : `${Math.round(med)} ms`, 'estimate: STT + LLM + TTS per turn, data/turn_latency.csv'],
     ['Worst turn latency', turns.length ? `${Math.round(Math.max(...turns))} ms` : 'not measured yet', 'estimate: same sum; Bolna Call History is the official figure'],
     ...([['Speech to text', 'transcriber_inr'], ['LLM', 'llm_inr'], ['Text to speech', 'synthesizer_inr'], ['Telephony', 'network_inr'], ['Platform', 'platform_inr'], ['Total per call', 'total_inr']] as const).map(([label, key]): [string, string, string] => [label, avg(key), `Bolna cost_breakdown, average of ${calls.length} calls, at Rs 92 per US dollar`]),
-    ['Human agent, per call', config.humanCostPerCallInr === null ? 'NOT GIVEN' : `Rs ${config.humanCostPerCallInr}`, config.humanCostSource || 'no source yet'],
+    ['Human agent, per call', `Rs ${config.humanCostPerCallInr} (estimate)`, config.humanCostSource],
+    ...[config.humanCostPerCallInr, config.humanCostLowInr].map((human): [string, string, string] => [
+      `Saving per call if a human call costs Rs ${human}`,
+      calls.length ? `Rs ${(human - calls.reduce((s, c) => s + Number(c.total_inr), 0) / calls.length).toFixed(2)}` : `Rs ${human} minus agent cost (not measured yet)`,
+      `estimate: Rs ${human} human cost minus the average Bolna total`,
+    ]),
   ];
   return (
     <div tabIndex={0} className="overflow-x-auto"><table className="w-full text-left text-sm">
@@ -138,6 +143,7 @@ function Diagram() {
 export default function App() {
   const nav = [['try', 'Test accounts'], ['replay', 'Call flows'], ['evals', 'Eval results'], ['cost', 'Latency and cost'], ['hood', 'Under the hood']];
   const models = setup.split('\n').filter((l) => /^\| (STT|LLM|TTS) /.test(l)).map((l) => l.split('|').map((s) => s.trim()).filter(Boolean));
+  const agentModels = models.map(([part, en, hi]) => [part, hi === 'same' ? en : `English: ${en}. Hindi: ${hi}`]);
   return (
     <>
       <header className="bg-[#b3101f] text-white">
@@ -164,7 +170,7 @@ export default function App() {
         <Section id="evals" title="Eval dashboard"><Dashboard /></Section>
         <Section id="cost" title="Latency and cost"><Cost /></Section>
         <Section id="hood" title="Under the hood">
-          <ul className="mb-4">{models.map(([part, name]) => <li key={part}><strong>{part}:</strong> {name}</li>)}<li><strong>API:</strong> Mesa mock API, four tools</li><li><strong>Handoff:</strong> Bolna Transfer Call after a two-line summary</li></ul>
+          <ul className="mb-4">{agentModels.map(([part, name]) => <li key={part}><strong>{part}:</strong> {name}</li>)}<li><strong>Languages:</strong> English (default), Hindi</li><li className="break-all"><strong>Agent ID:</strong> {config.agentId}</li><li><strong>API:</strong> Mesa mock API, four tools</li><li><strong>Handoff:</strong> Bolna Transfer Call after a two-line summary</li></ul>
           <Diagram />
           <div className="mt-4 space-y-2">{tools.map((t) => (
             <details key={t.name} className="rounded-xl border border-neutral-300 p-4">
