@@ -2,12 +2,12 @@
   {
     "id": "P01",
     "status": "FAIL",
-    "call_id": "cceca897-73dd-40cc-ae36-d0f657cf57c7",
+    "call_id": "767fa018-3b82-4953-8fcb-d70cff12fe62",
     "date": "2026-12-23",
     "channel": "web",
     "median_turn_ms": null,
     "worst_turn_ms": null,
-    "notes": "Caller said the mobile number in parts; agent asked to start again after each part. No tool called. Caller hung up at 34 s. Judged from Bolna transcript and log."
+    "notes": "Second attempt. STT got 9 of 10 digits (the 'one' is missing). Agent skipped the read-back, asked for the account digits, then read back a number with an added 0. No tool called. Caller hung up at 36 s. First attempt: cceca897."
   },
   {
     "id": "P02",

@@ -5,6 +5,7 @@
 3. Turn on "Hangup using a prompt" and paste `hangup_prompt.txt` (see `handoff.md`). Add no transfer tool.
 4. Languages tab: English and Hindi.
 5. Test 10: duplicate the agent and change the class key ONLY on the copy.
+6. Engine tab: Response Rate Custom, Endpointing 500 ms, Linear Delay 800 ms, "Number of words to wait for before interrupting" 1 (at 2, a single digit said while the agent was talking is the likely reason it was lost).
 
 ## Models chosen
 Read from the Bolna API (`GET /v2/agent/{agent_id}`) on 2026-12-23.
