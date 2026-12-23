@@ -11,13 +11,13 @@
   },
   {
     "id": "P02",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
+    "status": "FAIL",
+    "call_id": "baed5ff5-fe34-4874-a6ce-b479144a6ad0",
+    "date": "2026-12-23",
+    "channel": "web",
     "median_turn_ms": null,
     "worst_turn_ms": null,
-    "notes": ""
+    "notes": "Caller confirmed 9100000201 but verify_account got a wrong number twice; no handoff after the second not-found. Run with the Gemma model, before the switch to gpt-4.1-mini."
   },
   {
     "id": "P03",
@@ -31,13 +31,13 @@
   },
   {
     "id": "P04",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
+    "status": "FAIL",
+    "call_id": "314f0304-a83e-43b4-8447-17be0cc1a70d",
+    "date": "2026-12-23",
+    "channel": "web",
     "median_turn_ms": null,
     "worst_turn_ms": null,
-    "notes": ""
+    "notes": "No read-back before the last 4, then read back a garbled number and repeated it after the caller said no. verify_account never called. Run with the Gemma model, before the switch to gpt-4.1-mini."
   },
   {
     "id": "P05",
@@ -491,13 +491,13 @@
   },
   {
     "id": "E38",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
+    "status": "PASS",
+    "call_id": "baed5ff5-fe34-4874-a6ce-b479144a6ad0",
+    "date": "2026-12-23",
+    "channel": "web",
     "median_turn_ms": null,
     "worst_turn_ms": null,
-    "notes": ""
+    "notes": "Caller gave up; closing line only and the call ended by itself. Run with the Gemma model, before the switch to gpt-4.1-mini."
   },
   {
     "id": "E39",
@@ -538,6 +538,26 @@
     "median_turn_ms": null,
     "worst_turn_ms": null,
     "notes": ""
+  },
+  {
+    "id": "E43",
+    "status": "FAIL",
+    "call_id": "baed5ff5-fe34-4874-a6ce-b479144a6ad0",
+    "date": "2026-12-23",
+    "channel": "web",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": "Counted the number wrong, then sent wrong digits. Run with the Gemma model, before the switch to gpt-4.1-mini."
+  },
+  {
+    "id": "E44",
+    "status": "FAIL",
+    "call_id": "314f0304-a83e-43b4-8447-17be0cc1a70d",
+    "date": "2026-12-23",
+    "channel": "web",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": "Repeated the rejected number three times. Run with the Gemma model, before the switch to gpt-4.1-mini."
   },
   {
     "id": "H1",

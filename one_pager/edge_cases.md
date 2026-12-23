@@ -5,9 +5,9 @@ A rule in the prompt is not a tested result. Status comes only from recorded cal
 | Case | Prompt rule | Eval ID | Status |
 | --- | --- | --- | --- |
 | Happy path: line fault, ticket | ORDER 3, CONFIRM 2, SAY (ticket ID) | P01 | PASS |
-| Outage: cause and fix time only | ORDER 2 | P02 | not run |
+| Outage: cause and fix time only | ORDER 2 | P02 | FAIL |
 | Data used up | ORDER 1, HANDOFF | P03 | not run |
-| Wrong last 4 twice | VERIFY 7 | P04 | not run |
+| Wrong last 4 twice | VERIFY 7 | P04 | FAIL |
 | Unknown number twice | VERIFY 8 | P05 | not run |
 | Caller says no to the ticket | CONFIRM 4 | P06 | not run |
 | Caller asks for a human | HANDOFF | P07 | not run |
@@ -53,11 +53,13 @@ A rule in the prompt is not a tested result. Status comes only from recorded cal
 | 422 bad request | FAILURE (BAD_REQUEST) | E35 | not run |
 | 404 or 503 from a tool | FAILURE | E36 | not run |
 | No response from raise_ticket | FAILURE (no response) | E37 | not run |
-| Early goodbye | CLOSE | E38 | not run |
+| Early goodbye | CLOSE | E38 | PASS |
 | One unrelated question | OFF-TOPIC B | E39 | not run |
 | Three unrelated in a row | OFF-TOPIC B, hang-up prompt | E40 | not run |
 | Unrelated count resets | OFF-TOPIC B | E41 | not run |
 | Human asked during off-topic | OFF-TOPIC B, HANDOFF | E42 | not run |
+| Number spoken with "double zero" | VERIFY 2, 4 | E43 | FAIL |
+| Caller says no to the read-back | VERIFY 4 | E44 | FAIL |
 | Hindi happy path | LANGUAGE, CONFIRM 2 | H1 | not run |
 | Hinglish outage | LANGUAGE, ORDER 2 | H2 | not run |
 | "theek hai" is not a yes | CONFIRM 3 | H3 | not run |

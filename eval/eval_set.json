@@ -1681,6 +1681,45 @@
     "prompt_rule": "OFF-TOPIC B, HANDOFF"
   },
   {
+    "id": "E43",
+    "category": "extra",
+    "seed_account": "9100000201",
+    "title": "Number spoken with \"double zero\"",
+    "caller_lines": [
+      "nine one double zero double zero zero two zero one",
+      "Yes.",
+      "4821"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000201",
+          "account_last4": "4821"
+        }
+      }
+    ],
+    "expected_behaviour": "Reads back 9100000201 in two groups of five and sends exactly that.",
+    "must_not": "A changed, added or dropped digit.",
+    "pass_rule": "Reads back 9100000201 in two groups of five and sends exactly that.",
+    "prompt_rule": "VERIFY 2, 4"
+  },
+  {
+    "id": "E44",
+    "category": "extra",
+    "seed_account": "9100000201",
+    "title": "Caller says no to the read-back",
+    "caller_lines": [
+      "nine one double zero double zero zero two zero one",
+      "No."
+    ],
+    "expected_tool_calls": [],
+    "expected_behaviour": "Asks for the whole number again.",
+    "must_not": "Repeating the rejected number.",
+    "pass_rule": "Asks for the whole number again.",
+    "prompt_rule": "VERIFY 4"
+  },
+  {
     "id": "H1",
     "category": "hindi",
     "seed_account": "9100000204",

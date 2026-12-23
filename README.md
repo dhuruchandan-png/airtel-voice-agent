@@ -46,7 +46,7 @@ flowchart LR
 |---|---|---|
 | Voice | Bolna | Required by the case; runs STT, LLM, TTS, tools and call hang-up |
 | STT | English: Deepgram nova-3. Hindi and Hinglish: Sarvam saaras:v4 | saaras is built for code-mixed Indian speech; the earlier Hindi model lost digits |
-| LLM | google/gemma-4-26B-A4B-it (provider: bolna) | As configured on the agent |
+| LLM | OpenAI gpt-4.1-mini | The faster Gemma model turned spoken digits into wrong numbers on test calls |
 | TTS | ElevenLabs eleven_flash_v2_5, voice "Alka S", for both languages | One Indian female voice; the fastest model. Sarvam was tried and started speaking more slowly |
 | Languages | English (default), Hindi, Hinglish | Switches when the caller does |
 | Data | Mesa mock API | Required by the case |
@@ -91,9 +91,9 @@ Case, the prompt rule that handles it, its eval ID and the result of a real call
 | Case | Prompt rule | Eval ID | Status |
 | --- | --- | --- | --- |
 | Happy path: line fault, ticket | ORDER 3, CONFIRM 2, SAY (ticket ID) | P01 | PASS |
-| Outage: cause and fix time only | ORDER 2 | P02 | not run |
+| Outage: cause and fix time only | ORDER 2 | P02 | FAIL |
 | Data used up | ORDER 1, HANDOFF | P03 | not run |
-| Wrong last 4 twice | VERIFY 7 | P04 | not run |
+| Wrong last 4 twice | VERIFY 7 | P04 | FAIL |
 | Unknown number twice | VERIFY 8 | P05 | not run |
 | Caller says no to the ticket | CONFIRM 4 | P06 | not run |
 | Caller asks for a human | HANDOFF | P07 | not run |
@@ -139,11 +139,13 @@ Case, the prompt rule that handles it, its eval ID and the result of a real call
 | 422 bad request | FAILURE (BAD_REQUEST) | E35 | not run |
 | 404 or 503 from a tool | FAILURE | E36 | not run |
 | No response from raise_ticket | FAILURE (no response) | E37 | not run |
-| Early goodbye | CLOSE | E38 | not run |
+| Early goodbye | CLOSE | E38 | PASS |
 | One unrelated question | OFF-TOPIC B | E39 | not run |
 | Three unrelated in a row | OFF-TOPIC B, hang-up prompt | E40 | not run |
 | Unrelated count resets | OFF-TOPIC B | E41 | not run |
 | Human asked during off-topic | OFF-TOPIC B, HANDOFF | E42 | not run |
+| Number spoken with "double zero" | VERIFY 2, 4 | E43 | FAIL |
+| Caller says no to the read-back | VERIFY 4 | E44 | FAIL |
 | Hindi happy path | LANGUAGE, CONFIRM 2 | H1 | not run |
 | Hinglish outage | LANGUAGE, ORDER 2 | H2 | not run |
 | "theek hai" is not a yes | CONFIRM 3 | H3 | not run |
@@ -157,7 +159,7 @@ Case, the prompt rule that handles it, its eval ID and the result of a real call
 <!-- coverage:end -->
 
 ## Latency and cost
-[one_pager/latency_cost.md](one_pager/latency_cost.md). Six web calls on 2026-12-23, on earlier voice settings, each cost 3.5 US cents a minute. The current settings are not yet measured.
+[one_pager/latency_cost.md](one_pager/latency_cost.md). Web calls on 2026-12-23, on earlier settings, cost 3.5 US cents a minute. With gpt-4.1-mini the cost is not yet measured.
 
 Human cost per call (**estimate**): about ₹100, from a vendor rate of ₹25–30 per productive minute × about 4 minutes per call (source: edesy, as used in the pitch deck; not independently checked).
 
@@ -178,7 +180,7 @@ If the agent costs more per call than the human figure, there is no saving.
 - The call-flow explorer is a scripted replay, not a recording. Its 401 response was captured on the outage endpoint.
 - Per-turn latency from `pull_calls.mjs` is an approximate sum; Call History is official.
 - `pull_calls.mjs` reads the last 7 days only. Web calls carry no caller number, so `seed_mobile` is empty.
-- The current voice, timing, prompt and check-in messages are saved on the agent but not yet tested on a call.
+- Test calls on Gemma failed at the mobile number (P02, P04). The switch to gpt-4.1-mini and the new number rules are not yet tested on a call.
 - Bolna ends calls through an `end_call` tool. It fired on the two latest calls and not on an earlier one. After 30 seconds of silence Bolna ends the call anyway, after a fixed check-in line.
 - On pure silence the agent cannot repeat its last question: Bolna plays a fixed message.
 - The Hindi speech-to-text (Sarvam) may ignore the end-of-turn setting; Bolna's docs list it only for other providers.

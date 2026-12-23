@@ -17,5 +17,5 @@ Agent ID: `0baed40f-9b1b-404e-9a95-b96e6d6aff41`
 | Part | English (default) | Hindi |
 |---|---|---|
 | STT | Deepgram nova-3 (en) | Sarvam saaras:v4 (hi) |
-| LLM | google/gemma-4-26B-A4B-it (provider: bolna) | same |
+| LLM | OpenAI gpt-4.1-mini | same |
 | TTS | ElevenLabs eleven_flash_v2_5, voice "Alka S", speed 1, stability 0.45 | same |

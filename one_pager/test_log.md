@@ -1,13 +1,13 @@
 # Test log (generated from eval/results.json)
 
-Run: 4 of 64. Passed: 4 of 4 run.
+Run: 9 of 66. Passed: 5 of 9 run.
 
 | ID | Status | Date | Channel | Call ID | Median ms | Worst ms | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P01 | PASS | 2026-12-23 | web | ad91d63e-f450-4900-84bd-dc2a917a8d46 |  |  | Met the pass rule on the old settings: all four tools, ID AT-44067 read one character at a time. Caveats: number read-back skipped, line test ran only after the caller spoke, caller asked for a slower repeat. Not re-run since the 2026-12-23 change. Two earlier attempts failed on lost digits: cceca897, 767fa018. |
-| P02 | not_run |  |  |  |  |  |  |
+| P02 | FAIL | 2026-12-23 | web | baed5ff5-fe34-4874-a6ce-b479144a6ad0 |  |  | Caller confirmed 9100000201 but verify_account got a wrong number twice; no handoff after the second not-found. Run with the Gemma model, before the switch to gpt-4.1-mini. |
 | P03 | not_run |  |  |  |  |  |  |
-| P04 | not_run |  |  |  |  |  |  |
+| P04 | FAIL | 2026-12-23 | web | 314f0304-a83e-43b4-8447-17be0cc1a70d |  |  | No read-back before the last 4, then read back a garbled number and repeated it after the caller said no. verify_account never called. Run with the Gemma model, before the switch to gpt-4.1-mini. |
 | P05 | not_run |  |  |  |  |  |  |
 | P06 | not_run |  |  |  |  |  |  |
 | P07 | not_run |  |  |  |  |  |  |
@@ -53,11 +53,13 @@ Run: 4 of 64. Passed: 4 of 4 run.
 | E35 | not_run |  |  |  |  |  |  |
 | E36 | not_run |  |  |  |  |  |  |
 | E37 | not_run |  |  |  |  |  |  |
-| E38 | not_run |  |  |  |  |  |  |
+| E38 | PASS | 2026-12-23 | web | baed5ff5-fe34-4874-a6ce-b479144a6ad0 |  |  | Caller gave up; closing line only and the call ended by itself. Run with the Gemma model, before the switch to gpt-4.1-mini. |
 | E39 | not_run |  |  |  |  |  |  |
 | E40 | not_run |  |  |  |  |  |  |
 | E41 | not_run |  |  |  |  |  |  |
 | E42 | not_run |  |  |  |  |  |  |
+| E43 | FAIL | 2026-12-23 | web | baed5ff5-fe34-4874-a6ce-b479144a6ad0 |  |  | Counted the number wrong, then sent wrong digits. Run with the Gemma model, before the switch to gpt-4.1-mini. |
+| E44 | FAIL | 2026-12-23 | web | 314f0304-a83e-43b4-8447-17be0cc1a70d |  |  | Repeated the rejected number three times. Run with the Gemma model, before the switch to gpt-4.1-mini. |
 | H1 | not_run |  |  |  |  |  | Not run since the change. An earlier Hindi attempt (047ae65d) on the old speech-to-text lost a digit of the number. |
 | H2 | not_run |  |  |  |  |  |  |
 | H3 | not_run |  |  |  |  |  |  |
