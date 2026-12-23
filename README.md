@@ -92,7 +92,7 @@ Case, the prompt rule that handles it, its eval ID and the result of a real call
 | --- | --- | --- | --- |
 | Happy path: line fault, ticket | ORDER 3, CONFIRM 2, SAY (ticket ID) | P01 | FAIL |
 | Outage: cause and fix time only | ORDER 2 | P02 | FAIL |
-| Data used up | ORDER 1, HANDOFF | P03 | not run |
+| Data used up | ORDER 1, HANDOFF | P03 | FAIL |
 | Wrong last 4 twice | VERIFY 7 | P04 | FAIL |
 | Unknown number twice | VERIFY 8 | P05 | not run |
 | Caller says no to the ticket | CONFIRM 4 | P06 | not run |
@@ -144,9 +144,9 @@ Case, the prompt rule that handles it, its eval ID and the result of a real call
 | Three unrelated in a row | OFF-TOPIC B, hang-up prompt | E40 | FAIL |
 | Unrelated count resets | OFF-TOPIC B | E41 | not run |
 | Human asked during off-topic | OFF-TOPIC B, HANDOFF | E42 | not run |
-| Number spoken with "double zero" | VERIFY 2, 4 | E43 | FAIL |
+| Number spoken with "double zero" | VERIFY 2, 4 | E43 | PASS |
 | Caller says no to the read-back | VERIFY 4 | E44 | FAIL |
-| Off-topic three times | OFF-TOPIC | E45 | not run |
+| Off-topic three times | OFF-TOPIC | E45 | FAIL |
 | One Hindi word in English speech | LANGUAGE | E46 | not run |
 | "Hmm" at the ticket question | FLOW g | E47 | not run |
 | Hindi happy path | LANGUAGE, CONFIRM 2 | H1 | not run |
@@ -162,7 +162,7 @@ Case, the prompt rule that handles it, its eval ID and the result of a real call
 <!-- coverage:end -->
 
 ## Latency and cost
-[one_pager/latency_cost.md](one_pager/latency_cost.md). Web calls on 2026-12-23, on earlier settings, cost 3.5 US cents a minute. The one call on gpt-4.1-mini billed 5.5 cents a minute. gpt-4.1 is not yet measured and is likely to cost more.
+[one_pager/latency_cost.md](one_pager/latency_cost.md). Web calls on 2026-12-23, on earlier settings, cost 3.5 US cents a minute. The one call on gpt-4.1-mini billed 5.5 cents a minute. Test calls on gpt-4.1 billed about 9 to 14 US cents a minute.
 
 Human cost per call (**estimate**): about ₹100, from a vendor rate of ₹25–30 per productive minute × about 4 minutes per call (source: edesy, as used in the pitch deck; not independently checked).
 
@@ -175,7 +175,7 @@ If the agent costs more per call than the human figure, there is no saving.
 
 ## Limits
 
-- The mobile number failed on calls with gpt-4.1-mini (83ea8237, c96a4256). The switch to gpt-4.1 and the new number rules are not yet tested on a call. Tool waiting lines play in English even in a Hindi call.
+- Final fixes were tested with computer-voice web calls on 23 Dec. The mobile number was read back and sent correctly in every test call after the last number change. Edits made after those calls (no guessing about visits, offering a person for a recharge, honest ticket summary) are not re-run. Not tested: handoff, asking for a human, plus-91, unknown number, saying no to a ticket, Hindi. Tool waiting lines play in English even in a Hindi call.
 - Mock data only.
 - Cases not yet tested on a call show as "not run" in the test log.
 - Handoff: 2-line summary, transfer line, call ends. Per the instructor, no live transfer in this exam.
@@ -185,10 +185,8 @@ If the agent costs more per call than the human figure, there is no saving.
 - The call-flow explorer is a scripted replay, not a recording. Its 401 response was captured on the outage endpoint.
 - Per-turn latency from `pull_calls.mjs` is an approximate sum; Call History is official.
 - `pull_calls.mjs` reads the last 7 days only. Web calls carry no caller number, so `seed_mobile` is empty.
-- Test calls on Gemma failed at the mobile number (P02, P04). On gpt-4.1-mini the full path worked once, but the number was accepted only on the third try (E43). The latest number rule is not yet tested.
-- Bolna ends calls through an `end_call` tool. It fired on the two latest calls and not on an earlier one. After 30 seconds of silence Bolna ends the call anyway, after a fixed check-in line.
+- Bolna ends calls through an `end_call` tool. The prompt now tells the model to call it with every closing line; it fired on the ticket, outage and data-used test calls. After 30 seconds of silence Bolna ends the call anyway.
 - On pure silence the agent cannot repeat its last question: Bolna plays a fixed message.
-- The Hindi speech-to-text (Sarvam) may ignore the end-of-turn setting; Bolna's docs list it only for other providers.
 - Delete the Bolna API key on Bolna's API Keys page after grading.
 - Assumption: the widget uses v3.2.0, the snippet in Bolna's current docs (the build brief said v3.1.0).
 

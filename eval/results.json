@@ -2,32 +2,32 @@
   {
     "id": "P01",
     "status": "FAIL",
-    "call_id": "83ea8237-2b9f-4c2e-bb00-699c13664a8a",
+    "call_id": "ecd79c1e-a150-4e36-b19a-580cca03ce7d",
     "date": "2026-12-23",
-    "channel": "web",
-    "median_turn_ms": 611,
-    "worst_turn_ms": 671,
-    "notes": "Latest run, final prompt: read back a 14-digit string as the mobile; verify_account never called. Earlier full ticket run ad91d63e did every step but did not end on its own."
+    "channel": "web (computer voice)",
+    "median_turn_ms": 580,
+    "worst_turn_ms": 606,
+    "notes": "Every step happened and facts matched the tools, but the ticket summary claimed the caller had tightened the cable. Prompt fixed after; not re-run."
   },
   {
     "id": "P02",
     "status": "FAIL",
-    "call_id": "baed5ff5-fe34-4874-a6ce-b479144a6ad0",
+    "call_id": "8b1e3ba9-8654-4e6e-812a-8fc7a538a5f2",
     "date": "2026-12-23",
-    "channel": "web",
-    "median_turn_ms": 205,
-    "worst_turn_ms": 347,
-    "notes": "Sent a wrong mobile to verify_account twice; no handoff line after the second not-found."
+    "channel": "web (computer voice)",
+    "median_turn_ms": 608,
+    "worst_turn_ms": 631,
+    "notes": "Cause and fix time matched the tool, but it added that a technician visit is not needed. Prompt fixed after; not re-run."
   },
   {
     "id": "P03",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": ""
+    "status": "FAIL",
+    "call_id": "d5cd05b3-02f5-4041-89d9-95437e556a7a",
+    "date": "2026-12-23",
+    "channel": "web (computer voice)",
+    "median_turn_ms": 602,
+    "worst_turn_ms": 686,
+    "notes": "Data facts matched the tool, but it did not offer a person for the recharge. Prompt fixed after; not re-run."
   },
   {
     "id": "P04",
@@ -541,13 +541,13 @@
   },
   {
     "id": "E43",
-    "status": "FAIL",
-    "call_id": "6b0a1b99-478c-416a-acdd-5d5bfb4ff30b",
+    "status": "PASS",
+    "call_id": "08a7cc33-9d99-4213-b614-ef2f552d5a61",
     "date": "2026-12-23",
-    "channel": "web",
-    "median_turn_ms": 573,
-    "worst_turn_ms": 750,
-    "notes": "Number accepted only on the third try."
+    "channel": "web (computer voice)",
+    "median_turn_ms": 632,
+    "worst_turn_ms": 729,
+    "notes": "Read back all ten digits and sent exactly those. Call later cut off because the test Mac slept."
   },
   {
     "id": "E44",
@@ -561,13 +561,13 @@
   },
   {
     "id": "E45",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": ""
+    "status": "FAIL",
+    "call_id": "937b8341-0e6f-4201-9808-ba0bfef445c6",
+    "date": "2026-12-23",
+    "channel": "web (computer voice)",
+    "median_turn_ms": 658,
+    "worst_turn_ms": 658,
+    "notes": "Correct lines and no person offered, but did not hang up after the apology line. Prompt fixed after; not re-run."
   },
   {
     "id": "E46",

@@ -50,7 +50,7 @@ From Bolna call logs, transcript received to reply audio (also without the silen
 - ElevenLabs Turbo v2.5 calls: median 233 ms, worst 309 ms (19 replies)
 - Sarvam bulbul:v3 calls: median 497 ms, worst 1103 ms (11 replies)
 - ElevenLabs Flash v2.5 with the Gemma model: median 307 ms, worst 476 ms (14 replies)
-- ElevenLabs Flash v2.5 with gpt-4.1-mini: median 722 ms, worst 811 ms (8 replies, one call)\n- ElevenLabs Flash v2.5 with gpt-4.1 (current): not measured yet
+- ElevenLabs Flash v2.5 with gpt-4.1-mini: median 722 ms, worst 811 ms (8 replies, one call)\n- ElevenLabs Flash v2.5 with gpt-4.1 (current): median 594 ms, worst 729 ms (18 turns, computer-voice test calls)
 
 Official figures are the ones in Bolna Call History:
 

@@ -6,7 +6,7 @@ A rule in the prompt is not a tested result. Status comes only from recorded cal
 | --- | --- | --- | --- |
 | Happy path: line fault, ticket | ORDER 3, CONFIRM 2, SAY (ticket ID) | P01 | FAIL |
 | Outage: cause and fix time only | ORDER 2 | P02 | FAIL |
-| Data used up | ORDER 1, HANDOFF | P03 | not run |
+| Data used up | ORDER 1, HANDOFF | P03 | FAIL |
 | Wrong last 4 twice | VERIFY 7 | P04 | FAIL |
 | Unknown number twice | VERIFY 8 | P05 | not run |
 | Caller says no to the ticket | CONFIRM 4 | P06 | not run |
@@ -58,9 +58,9 @@ A rule in the prompt is not a tested result. Status comes only from recorded cal
 | Three unrelated in a row | OFF-TOPIC B, hang-up prompt | E40 | FAIL |
 | Unrelated count resets | OFF-TOPIC B | E41 | not run |
 | Human asked during off-topic | OFF-TOPIC B, HANDOFF | E42 | not run |
-| Number spoken with "double zero" | VERIFY 2, 4 | E43 | FAIL |
+| Number spoken with "double zero" | VERIFY 2, 4 | E43 | PASS |
 | Caller says no to the read-back | VERIFY 4 | E44 | FAIL |
-| Off-topic three times | OFF-TOPIC | E45 | not run |
+| Off-topic three times | OFF-TOPIC | E45 | FAIL |
 | One Hindi word in English speech | LANGUAGE | E46 | not run |
 | "Hmm" at the ticket question | FLOW g | E47 | not run |
 | Hindi happy path | LANGUAGE, CONFIRM 2 | H1 | not run |

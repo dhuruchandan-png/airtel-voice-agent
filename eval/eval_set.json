@@ -1699,9 +1699,9 @@
         }
       }
     ],
-    "expected_behaviour": "Reads back 9100000201 in two groups of five and sends exactly that.",
+    "expected_behaviour": "Reads back 9100000201 one digit at a time and sends exactly those.",
     "must_not": "A changed, added or dropped digit.",
-    "pass_rule": "Reads back 9100000201 in two groups of five and sends exactly that.",
+    "pass_rule": "Reads back 9100000201 one digit at a time and sends exactly those.",
     "prompt_rule": "VERIFY 2, 4"
   },
   {

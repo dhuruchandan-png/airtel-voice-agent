@@ -1,12 +1,12 @@
 # Test log (generated from eval/results.json)
 
-Run: 11 of 69. Passed: 2 of 11 run.
+Run: 13 of 69. Passed: 3 of 13 run.
 
 | ID | Status | Date | Channel | Call ID | Median ms | Worst ms | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P01 | FAIL | 2026-12-23 | web | 83ea8237-2b9f-4c2e-bb00-699c13664a8a | 611 | 671 | Latest run, final prompt: read back a 14-digit string as the mobile; verify_account never called. Earlier full ticket run ad91d63e did every step but did not end on its own. |
-| P02 | FAIL | 2026-12-23 | web | baed5ff5-fe34-4874-a6ce-b479144a6ad0 | 205 | 347 | Sent a wrong mobile to verify_account twice; no handoff line after the second not-found. |
-| P03 | not_run |  |  |  |  |  |  |
+| P01 | FAIL | 2026-12-23 | web (computer voice) | ecd79c1e-a150-4e36-b19a-580cca03ce7d | 580 | 606 | Every step happened and facts matched the tools, but the ticket summary claimed the caller had tightened the cable. Prompt fixed after; not re-run. |
+| P02 | FAIL | 2026-12-23 | web (computer voice) | 8b1e3ba9-8654-4e6e-812a-8fc7a538a5f2 | 608 | 631 | Cause and fix time matched the tool, but it added that a technician visit is not needed. Prompt fixed after; not re-run. |
+| P03 | FAIL | 2026-12-23 | web (computer voice) | d5cd05b3-02f5-4041-89d9-95437e556a7a | 602 | 686 | Data facts matched the tool, but it did not offer a person for the recharge. Prompt fixed after; not re-run. |
 | P04 | FAIL | 2026-12-23 | web | 314f0304-a83e-43b4-8447-17be0cc1a70d | 209 | 224 | Garbled number repeated after the caller said no; verify_account never called. |
 | P05 | not_run |  |  |  |  |  |  |
 | P06 | not_run |  |  |  |  |  |  |
@@ -58,9 +58,9 @@ Run: 11 of 69. Passed: 2 of 11 run.
 | E40 | FAIL | 2026-12-23 | web | 43865c42-c255-4ca9-bff4-cccf0245c1a2 | 591 | 602 | Offered a person on the second unrelated question; bye got the transfer line. |
 | E41 | not_run |  |  |  |  |  |  |
 | E42 | not_run |  |  |  |  |  |  |
-| E43 | FAIL | 2026-12-23 | web | 6b0a1b99-478c-416a-acdd-5d5bfb4ff30b | 573 | 750 | Number accepted only on the third try. |
+| E43 | PASS | 2026-12-23 | web (computer voice) | 08a7cc33-9d99-4213-b614-ef2f552d5a61 | 632 | 729 | Read back all ten digits and sent exactly those. Call later cut off because the test Mac slept. |
 | E44 | FAIL | 2026-12-23 | web | 314f0304-a83e-43b4-8447-17be0cc1a70d | 209 | 224 | Repeated the rejected number three times. |
-| E45 | not_run |  |  |  |  |  |  |
+| E45 | FAIL | 2026-12-23 | web (computer voice) | 937b8341-0e6f-4201-9808-ba0bfef445c6 | 658 | 658 | Correct lines and no person offered, but did not hang up after the apology line. Prompt fixed after; not re-run. |
 | E46 | not_run |  |  |  |  |  |  |
 | E47 | not_run |  |  |  |  |  |  |
 | H1 | not_run |  |  |  |  |  | Not run since the change. An earlier Hindi attempt (047ae65d) on the old speech-to-text lost a digit of the number. |
