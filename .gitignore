@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+case/
+node_modules/
+dist/
+.claude/
+.DS_Store
