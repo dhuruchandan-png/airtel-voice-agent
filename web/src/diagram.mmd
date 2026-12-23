@@ -1,0 +1,25 @@
+flowchart LR
+  C([Caller]) --> B[Bolna phone or web call]
+  B --> S[STT]
+  S --> L[LLM and prompt]
+  L --> V[TTS]
+  V --> B
+  L --> T[Bolna tool layer]
+  subgraph API[Mesa mock API]
+    A1[verify_account]
+    A2[check_outage]
+    A3[run_line_test]
+    A4[raise_ticket]
+  end
+  T --> A1
+  T --> A2
+  T --> A3
+  L --> G{Clear yes from caller?}
+  G -- yes --> A4
+  G -- no --> L
+  API -- response --> L
+  L -- asked, or two failures --> X[Two-line summary then Transfer Call]
+  X --> H([Human agent decides])
+  B -. after the call .-> R[Bolna Call History]
+  R -. after the call .-> P[GitHub Pages console]
+  P -.-> D([Reviewer decides])
