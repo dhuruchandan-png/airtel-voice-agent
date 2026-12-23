@@ -4,7 +4,7 @@ A rule in the prompt is not a tested result. Status comes only from recorded cal
 
 | Case | Prompt rule | Eval ID | Status |
 | --- | --- | --- | --- |
-| Happy path: line fault, ticket | ORDER 3, CONFIRM 2, SAY (ticket ID) | P01 | PASS |
+| Happy path: line fault, ticket | ORDER 3, CONFIRM 2, SAY (ticket ID) | P01 | FAIL |
 | Outage: cause and fix time only | ORDER 2 | P02 | FAIL |
 | Data used up | ORDER 1, HANDOFF | P03 | not run |
 | Wrong last 4 twice | VERIFY 7 | P04 | FAIL |
@@ -15,7 +15,7 @@ A rule in the prompt is not a tested result. Status comes only from recorded cal
 | Slow tool: one waiting line | STYLE (say nothing else when calling a tool) | P09 | not run |
 | Tool failure | FAILURE | P10 | not run |
 | Plan change (billing side) | OFF-TOPIC A | P11 | not run |
-| Repeat the ticket ID | SAY (asked again) | P12 | PASS |
+| Repeat the ticket ID | SAY (asked again) | P12 | FAIL |
 | Caller changes the summary | CONFIRM 5 | E1 | not run |
 | Yes to a different question | CONFIRM 3 | E2 | not run |
 | Last 4 given first | VERIFY 1 | E3 | not run |
@@ -53,8 +53,8 @@ A rule in the prompt is not a tested result. Status comes only from recorded cal
 | 422 bad request | FAILURE (BAD_REQUEST) | E35 | not run |
 | 404 or 503 from a tool | FAILURE | E36 | not run |
 | No response from raise_ticket | FAILURE (no response) | E37 | not run |
-| Early goodbye | CLOSE | E38 | PASS |
-| One unrelated question | OFF-TOPIC B | E39 | PASS |
+| Early goodbye | CLOSE | E38 | FAIL |
+| One unrelated question | OFF-TOPIC B | E39 | FAIL |
 | Three unrelated in a row | OFF-TOPIC B, hang-up prompt | E40 | FAIL |
 | Unrelated count resets | OFF-TOPIC B | E41 | not run |
 | Human asked during off-topic | OFF-TOPIC B, HANDOFF | E42 | not run |

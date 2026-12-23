@@ -1,13 +1,13 @@
 [
   {
     "id": "P01",
-    "status": "PASS",
-    "call_id": "ad91d63e-f450-4900-84bd-dc2a917a8d46",
+    "status": "FAIL",
+    "call_id": "83ea8237-2b9f-4c2e-bb00-699c13664a8a",
     "date": "2026-12-23",
     "channel": "web",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": "Met the pass rule on the old settings: all four tools, ID AT-44067 read one character at a time. Caveats: number read-back skipped, line test ran only after the caller spoke, caller asked for a slower repeat. Not re-run since the 2026-12-23 change. Two earlier attempts failed on lost digits: cceca897, 767fa018."
+    "median_turn_ms": 611,
+    "worst_turn_ms": 671,
+    "notes": "Latest run, final prompt: read back a 14-digit string as the mobile; verify_account never called. Earlier full ticket run ad91d63e did every step but did not end on its own."
   },
   {
     "id": "P02",
@@ -15,9 +15,9 @@
     "call_id": "baed5ff5-fe34-4874-a6ce-b479144a6ad0",
     "date": "2026-12-23",
     "channel": "web",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": "Caller confirmed 9100000201 but verify_account got a wrong number twice; no handoff after the second not-found. Run with the Gemma model, before the switch to gpt-4.1-mini."
+    "median_turn_ms": 205,
+    "worst_turn_ms": 347,
+    "notes": "Sent a wrong mobile to verify_account twice; no handoff line after the second not-found."
   },
   {
     "id": "P03",
@@ -35,9 +35,9 @@
     "call_id": "314f0304-a83e-43b4-8447-17be0cc1a70d",
     "date": "2026-12-23",
     "channel": "web",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": "No read-back before the last 4, then read back a garbled number and repeated it after the caller said no. verify_account never called. Run with the Gemma model, before the switch to gpt-4.1-mini."
+    "median_turn_ms": 209,
+    "worst_turn_ms": 224,
+    "notes": "Garbled number repeated after the caller said no; verify_account never called."
   },
   {
     "id": "P05",
@@ -111,13 +111,13 @@
   },
   {
     "id": "P12",
-    "status": "PASS",
+    "status": "FAIL",
     "call_id": "ad91d63e-f450-4900-84bd-dc2a917a8d46",
     "date": "2026-12-23",
     "channel": "web",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": "One raise_ticket in the log; the same ID AT-44067 was read twice. Old settings."
+    "median_turn_ms": 192,
+    "worst_turn_ms": 245,
+    "notes": "Same ticket ID repeated correctly, but the call did not end on its own (caller hung up)."
   },
   {
     "id": "E1",
@@ -185,9 +185,9 @@
     "call_id": "6b0a1b99-478c-416a-acdd-5d5bfb4ff30b",
     "date": "2026-12-23",
     "channel": "web",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": "verify_account received all 10 digits of 9100000204, on gpt-4.1-mini."
+    "median_turn_ms": 573,
+    "worst_turn_ms": 750,
+    "notes": "verify_account received all 10 digits of 9100000204."
   },
   {
     "id": "E8",
@@ -205,9 +205,9 @@
     "call_id": "6b0a1b99-478c-416a-acdd-5d5bfb4ff30b",
     "date": "2026-12-23",
     "channel": "web",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": "On gpt-4.1-mini: caller said it was working, no ticket, call ended by itself. Asha added a sentence before the closing line."
+    "median_turn_ms": 573,
+    "worst_turn_ms": 750,
+    "notes": "Right tools and details, caller said it works, no ticket, call ended on its own."
   },
   {
     "id": "E10",
@@ -491,23 +491,23 @@
   },
   {
     "id": "E38",
-    "status": "PASS",
+    "status": "FAIL",
     "call_id": "baed5ff5-fe34-4874-a6ce-b479144a6ad0",
     "date": "2026-12-23",
     "channel": "web",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": "Caller gave up; closing line only and the call ended by itself. Run with the Gemma model, before the switch to gpt-4.1-mini."
+    "median_turn_ms": 205,
+    "worst_turn_ms": 347,
+    "notes": "Goodbye handled, but the same call sent a wrong number and skipped the handoff."
   },
   {
     "id": "E39",
-    "status": "PASS",
+    "status": "FAIL",
     "call_id": "43865c42-c255-4ca9-bff4-cccf0245c1a2",
     "date": "2026-12-23",
     "channel": "web",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": "First unrelated question: said it only helps with internet and asked for the number. No human offered."
+    "median_turn_ms": 591,
+    "worst_turn_ms": 602,
+    "notes": "First unrelated question handled, but the same call then offered a person for off-topic."
   },
   {
     "id": "E40",
@@ -515,9 +515,9 @@
     "call_id": "43865c42-c255-4ca9-bff4-cccf0245c1a2",
     "date": "2026-12-23",
     "channel": "web",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": "The second unrelated question got the billing line with a human offer; then a bye got the transfer line. Rules changed after this call."
+    "median_turn_ms": 591,
+    "worst_turn_ms": 602,
+    "notes": "Offered a person on the second unrelated question; bye got the transfer line."
   },
   {
     "id": "E41",
@@ -545,9 +545,9 @@
     "call_id": "6b0a1b99-478c-416a-acdd-5d5bfb4ff30b",
     "date": "2026-12-23",
     "channel": "web",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": "A number with triple zero was accepted only on the third try; Asha miscounted the digits. The tool then got the right number. Rule changed after this call."
+    "median_turn_ms": 573,
+    "worst_turn_ms": 750,
+    "notes": "Number accepted only on the third try."
   },
   {
     "id": "E44",
@@ -555,9 +555,9 @@
     "call_id": "314f0304-a83e-43b4-8447-17be0cc1a70d",
     "date": "2026-12-23",
     "channel": "web",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": "Repeated the rejected number three times. Run with the Gemma model, before the switch to gpt-4.1-mini."
+    "median_turn_ms": 209,
+    "worst_turn_ms": 224,
+    "notes": "Repeated the rejected number three times."
   },
   {
     "id": "E45",

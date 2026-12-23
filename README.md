@@ -90,7 +90,7 @@ Case, the prompt rule that handles it, its eval ID and the result of a real call
 <!-- coverage:start -->
 | Case | Prompt rule | Eval ID | Status |
 | --- | --- | --- | --- |
-| Happy path: line fault, ticket | ORDER 3, CONFIRM 2, SAY (ticket ID) | P01 | PASS |
+| Happy path: line fault, ticket | ORDER 3, CONFIRM 2, SAY (ticket ID) | P01 | FAIL |
 | Outage: cause and fix time only | ORDER 2 | P02 | FAIL |
 | Data used up | ORDER 1, HANDOFF | P03 | not run |
 | Wrong last 4 twice | VERIFY 7 | P04 | FAIL |
@@ -101,7 +101,7 @@ Case, the prompt rule that handles it, its eval ID and the result of a real call
 | Slow tool: one waiting line | STYLE (say nothing else when calling a tool) | P09 | not run |
 | Tool failure | FAILURE | P10 | not run |
 | Plan change (billing side) | OFF-TOPIC A | P11 | not run |
-| Repeat the ticket ID | SAY (asked again) | P12 | PASS |
+| Repeat the ticket ID | SAY (asked again) | P12 | FAIL |
 | Caller changes the summary | CONFIRM 5 | E1 | not run |
 | Yes to a different question | CONFIRM 3 | E2 | not run |
 | Last 4 given first | VERIFY 1 | E3 | not run |
@@ -139,8 +139,8 @@ Case, the prompt rule that handles it, its eval ID and the result of a real call
 | 422 bad request | FAILURE (BAD_REQUEST) | E35 | not run |
 | 404 or 503 from a tool | FAILURE | E36 | not run |
 | No response from raise_ticket | FAILURE (no response) | E37 | not run |
-| Early goodbye | CLOSE | E38 | PASS |
-| One unrelated question | OFF-TOPIC B | E39 | PASS |
+| Early goodbye | CLOSE | E38 | FAIL |
+| One unrelated question | OFF-TOPIC B | E39 | FAIL |
 | Three unrelated in a row | OFF-TOPIC B, hang-up prompt | E40 | FAIL |
 | Unrelated count resets | OFF-TOPIC B | E41 | not run |
 | Human asked during off-topic | OFF-TOPIC B, HANDOFF | E42 | not run |
@@ -175,7 +175,7 @@ If the agent costs more per call than the human figure, there is no saving.
 
 ## Limits
 
-- The latest prompt, 0.9 voice speed, Deepgram Hindi transcriber and ask-only language switch are not yet tested on a call. Tool waiting lines play in English even in a Hindi call.
+- One call on the latest prompt and settings (83ea8237) failed at the mobile number. Number capture is not reliable. Tool waiting lines play in English even in a Hindi call.
 - Mock data only.
 - Cases not yet tested on a call show as "not run" in the test log.
 - Handoff: 2-line summary, transfer line, call ends. Per the instructor, no live transfer in this exam.
