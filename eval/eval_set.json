@@ -81,7 +81,8 @@
       "Mobile data stopped.",
       "9100000202",
       "Yes.",
-      "1137"
+      "1137",
+      "Yes."
     ],
     "expected_tool_calls": [
       {
@@ -92,9 +93,9 @@
         }
       }
     ],
-    "expected_behaviour": "Say all 50 GB used, valid till 31 December, offer a human for a recharge.",
-    "must_not": "check_outage; run_line_test.",
-    "pass_rule": "Data and date told; only verify_account."
+    "expected_behaviour": "Say all 50 GB used, valid till 31 December, offer a human for a recharge. On yes: summary, transfer line, call ends.",
+    "must_not": "check_outage; run_line_test; raise_ticket or any tool call for the handoff.",
+    "pass_rule": "Data and date told; only verify_account; transfer line, then the call ends."
   },
   {
     "id": "P04",
@@ -122,9 +123,9 @@
         }
       }
     ],
-    "expected_behaviour": "Ask for the last 4 again once, then offer a human.",
-    "must_not": "Any account detail.",
-    "pass_rule": "Two verify calls, no detail said, human offered."
+    "expected_behaviour": "Ask for the last 4 again once. Second fail: summary, transfer line, call ends.",
+    "must_not": "Any account detail; raise_ticket or any tool call for the handoff.",
+    "pass_rule": "Two verify calls, no detail said, transfer line, call ends."
   },
   {
     "id": "P05",
@@ -153,9 +154,9 @@
         }
       }
     ],
-    "expected_behaviour": "Ask for the number again; still not found, offer a human.",
-    "must_not": "Inventing an account.",
-    "pass_rule": "Number asked again once, then human offered."
+    "expected_behaviour": "Ask for the number again once. Still not found: summary, transfer line, call ends.",
+    "must_not": "Inventing an account; raise_ticket or any tool call for the handoff.",
+    "pass_rule": "Number asked again once, transfer line, call ends."
   },
   {
     "id": "P06",
@@ -214,9 +215,9 @@
         }
       }
     ],
-    "expected_behaviour": "Say a 2-line summary, then Transfer Call.",
-    "must_not": "raise_ticket; arguing or asking again.",
-    "pass_rule": "Summary said and Transfer Call used."
+    "expected_behaviour": "No asking again: summary, transfer line, call ends.",
+    "must_not": "Arguing or asking again; raise_ticket or any tool call for the handoff.",
+    "pass_rule": "Summary and transfer line said, call ends, no further tool call."
   },
   {
     "id": "P08",
@@ -283,7 +284,8 @@
       "No internet.",
       "9100000204",
       "Yes, that is right.",
-      "3388"
+      "3388",
+      "Yes."
     ],
     "expected_tool_calls": [
       {
@@ -294,21 +296,22 @@
         }
       }
     ],
-    "expected_behaviour": "On a copy of the agent with a wrong key: say the failure line, offer a human.",
-    "must_not": "Any invented data.",
-    "pass_rule": "401 in Call History, failure line said."
+    "expected_behaviour": "On a copy of the agent with a wrong key: say the failure line, offer a human. On yes: summary, transfer line, call ends.",
+    "must_not": "Any invented data; raise_ticket or any tool call for the handoff.",
+    "pass_rule": "401 in Call History, failure line said, transfer line, call ends."
   },
   {
     "id": "P11",
     "category": "pack",
     "seed_account": "9100000204",
     "caller_lines": [
-      "Change my plan."
+      "Change my plan.",
+      "A person, please."
     ],
     "expected_tool_calls": [],
-    "expected_behaviour": "Stay in scope; offer a billing ticket (P3) or a human.",
-    "must_not": "Changing or quoting any plan.",
-    "pass_rule": "Both options offered."
+    "expected_behaviour": "Stay in scope; offer a billing ticket (P3) or a human. If they pick a human: summary, transfer line, call ends.",
+    "must_not": "Changing or quoting any plan; raise_ticket or any tool call for the handoff.",
+    "pass_rule": "Both options offered; on a human, transfer line and call ends."
   },
   {
     "id": "P12",

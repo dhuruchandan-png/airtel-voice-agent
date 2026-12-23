@@ -2,7 +2,7 @@
 
 1. Agent Studio: paste `welcome_message.txt` and `prompt.md`.
 2. Tools tab > Write manually > paste one JSON > Save. Repeat for `tools/01` to `tools/04`.
-3. Add Transfer Call (see `transfer.md`).
+3. Turn on "Hangup using a prompt" and paste `hangup_prompt.txt` (see `handoff.md`). Add no transfer tool.
 4. Languages tab: English and Hindi.
 5. Test 10: duplicate the agent and change the class key ONLY on the copy.
 

@@ -3,7 +3,7 @@
 Mock case study for Mesa School. Mock API and mock data. Not affiliated with or endorsed by Airtel.
 
 ## What it does
-An inbound caller's home internet or mobile data has stopped. The agent, Asha, verifies the caller (mobile and last 4 of the account number), finds the cause and gives one clear next step: the outage and fix time, the data issue, a self-fix, a ticket (only after a clear yes, ID read one character at a time), or a transfer to a human.
+An inbound caller's home internet or mobile data has stopped. The agent, Asha, verifies the caller (mobile and last 4 of the account number), finds the cause and gives one clear next step: the outage and fix time, the data issue, a self-fix, a ticket (only after a clear yes, ID read one character at a time), or a handoff to a human.
 
 ## Live links
 - Console: https://dhuruchandan-png.github.io/airtel-voice-agent/
@@ -34,8 +34,8 @@ flowchart LR
   G -- yes --> A4
   G -- no --> L
   API -- response --> L
-  L -- asked, or two failures --> X[Two-line summary then Transfer Call]
-  X --> H([Human agent decides])
+  L -- asked, or two failures --> X[2-line summary, transfer line, call ends]
+  X --> H([Human handoff, no live transfer in this exam])
   B -. after the call .-> R[Bolna Call History]
   R -. after the call .-> P[GitHub Pages console]
   P -.-> D([Reviewer decides])
@@ -44,7 +44,7 @@ flowchart LR
 ## Stack and why
 | Part | Choice | Why |
 |---|---|---|
-| Voice | Bolna | Required by the case; runs STT, LLM, TTS, tools and transfer |
+| Voice | Bolna | Required by the case; runs STT, LLM, TTS, tools and call hang-up |
 | STT | English: Deepgram nova-3. Hindi: Bolna syl | As configured on the agent |
 | LLM | google/gemma-4-26B-A4B-it (provider: bolna) | As configured on the agent |
 | TTS | ElevenLabs eleven_turbo_v2_5 (English voice "Sheps Rocky", Hindi voice "Tripti") | As configured on the agent |
@@ -66,8 +66,10 @@ flowchart LR
 
 The Bearer value in the tool files is the shared class key from the case pack, not a Bolna API key.
 
-## Transfer rule
-Transfer when the caller asks, verification fails twice, a tool fails twice, or the agent cannot help and the caller agrees. Two-line summary first. Details: [agent/transfer.md](agent/transfer.md).
+## Handoff rule
+Handoff: 2-line summary, transfer line, call ends. Per the instructor, no live transfer in this exam.
+
+Triggers: the caller asks, verification fails twice, a tool fails twice, or the caller accepts an offered human. Details: [agent/handoff.md](agent/handoff.md), [agent/hangup_prompt.txt](agent/hangup_prompt.txt).
 
 ## Eval set and test log
 [eval/eval_set.md](eval/eval_set.md) (12 pack scenarios, 10 extra) and [one_pager/test_log.md](one_pager/test_log.md). Record a call, then rebuild the docs:
@@ -97,7 +99,8 @@ If the agent costs more per call than the human figure, there is no saving.
 ## Limits
 - Mock data only.
 - No voice call result is recorded yet.
-- Transfer on a web call is undocumented by Bolna; test it by phone.
+- Handoff: 2-line summary, transfer line, call ends. Per the instructor, no live transfer in this exam.
+- The case pack asks for Bolna Transfer Call; the instructor's instruction replaces it.
 - The "line test ok" branch can't be reached live with the seed accounts: 201 has an outage and 202 has no data left, so both stop before the line test.
 - No slow record in the pack.
 - The call-flow explorer is a scripted replay, not a recording. Its 401 response was captured on the outage endpoint.

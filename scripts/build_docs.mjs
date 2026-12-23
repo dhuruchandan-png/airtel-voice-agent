@@ -11,7 +11,8 @@ writeFileSync('eval/eval_set.md', '# Eval set (generated from eval_set.json)\n\n
 
 mkdirSync('one_pager', { recursive: true });
 cpSync('agent/prompt.md', 'one_pager/prompt.md');
-cpSync('agent/transfer.md', 'one_pager/transfer.md');
+cpSync('agent/handoff.md', 'one_pager/handoff.md');
+cpSync('agent/hangup_prompt.txt', 'one_pager/hangup_prompt.txt');
 cpSync('agent/bolna_setup.md', 'one_pager/agent.md');
 cpSync('agent/tools', 'one_pager/tools', { recursive: true });
 const ran = set.filter((c) => results[c.id].status !== 'not_run');

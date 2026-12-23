@@ -35,6 +35,8 @@ const tool = (name: string, params: object, id: string): Step => {
   return { title: name, request: `${t.value.method} ${t.value.url}\n${JSON.stringify(params, null, 2)}`, reply, says: `"${t.pre_call_message}" Then: ${reply ? String(reply.message) : 'response not captured'}` };
 };
 const say = (title: string, says: string): Step => ({ title, says });
+const handoff = (summary: string) => say('Handoff, call ends', `"${summary}" Then: "I am transferring you to a human agent now. Thank you for calling Airtel." The call ends.`);
+const unverified = handoff('A caller with an internet problem could not be verified. Two tries failed.');
 const kiranVerify = tool('verify_account', { mobile: '9100000204', account_last4: '3388' }, '03');
 const kiran = [kiranVerify, tool('check_outage', { pincode: '400076' }, '07a'), tool('run_line_test', { mobile: '9100000204' }, '10')];
 const ask = say('Summary and yes', 'Reads the summary with priority P2 and asks: "Shall I raise this ticket?" Waits for a clear yes.');
@@ -44,13 +46,13 @@ const unknown = tool('verify_account', { mobile: '9100000999', account_last4: '1
 
 const flows: { label: string; id: string; steps: Step[] }[] = [
   { label: 'Outage', id: 'P02', steps: [tool('verify_account', { mobile: '9100000201', account_last4: '4821' }, '01'), tool('check_outage', { pincode: '560034' }, '06'), say('Close', 'No line test and no ticket offer.')] },
-  { label: 'Data used up', id: 'P03', steps: [tool('verify_account', { mobile: '9100000202', account_last4: '1137' }, '02'), say('Offer a human', 'Offers a human for a recharge. No outage check and no line test.')] },
+  { label: 'Data used up', id: 'P03', steps: [tool('verify_account', { mobile: '9100000202', account_last4: '1137' }, '02'), say('Offer a human', 'Offers a human for a recharge. No outage check and no line test. The caller says yes.'), handoff('This is Sneha Patel, whose mobile data stopped. All 50 GB is used.')] },
   { label: 'Line fault', id: 'P01', steps: [...kiran, say('Self-fix', 'Waits, then asks: "Is your internet working now?"'), ask, raise] },
-  { label: 'Wrong last 4', id: 'P04', steps: [wrong, { ...wrong, title: 'verify_account, second try' }, say('Offer a human', 'Shares no account details and offers a human.')] },
-  { label: 'Unknown number', id: 'P05', steps: [unknown, { ...unknown, title: 'verify_account, second try' }, say('Offer a human', 'The number is still not found, so it offers a human.')] },
+  { label: 'Wrong last 4', id: 'P04', steps: [wrong, { ...wrong, title: 'verify_account, second try' }, unverified] },
+  { label: 'Unknown number', id: 'P05', steps: [unknown, { ...unknown, title: 'verify_account, second try' }, unverified] },
   { label: 'No to the ticket', id: 'P06', steps: [...kiran, ask, say('Caller says no', 'No raise_ticket call. Asks what to change, or closes politely.')] },
-  { label: 'Asks for a human', id: 'P07', steps: [kiranVerify, say('Transfer Call', '"This is Kiran Rao, with no internet since morning." Then what was tried, then Transfer Call.')] },
-  { label: 'Tool fails', id: 'P10', steps: [{ title: 'verify_account with a wrong key', request: 'Copy of the agent with a wrong class key', reply: response('17'), says: '"Sorry, I can\'t check your account right now. I can connect you to a person. Would you like that?" (401 body captured on the outage endpoint.)' }] },
+  { label: 'Asks for a human', id: 'P07', steps: [kiranVerify, handoff('This is Kiran Rao, with no internet since morning. The account is verified; nothing else was tried yet.')] },
+  { label: 'Tool fails', id: 'P10', steps: [{ title: 'verify_account with a wrong key', request: 'Copy of the agent with a wrong class key', reply: response('17'), says: '"Sorry, I can\'t check your account right now. I can connect you to a person. Would you like that?" (401 body captured on the outage endpoint.) The caller says yes.' }, handoff('A caller with an internet problem. The account check failed.')] },
   { label: 'Repeat the ID', id: 'P12', steps: [...kiran, ask, raise, say('Say it again', `Reads the same ID, slowly, with no new call: ${String(response('13')?.ticket_id ?? '').replace('-', '').split('').join(', ')}.`)] },
 ];
 
@@ -137,7 +139,7 @@ function Diagram() {
       if (ref.current) ref.current.innerHTML = svg;
     }).catch(() => setFailed(true));
   }, []);
-  return failed ? <Pre>{diagram}</Pre> : <div ref={ref} tabIndex={0} role="img" aria-label="Components: caller, Bolna speech to text, LLM, text to speech, tool layer, mock API, human handoff and reviewer" className="overflow-x-auto [&>svg]:min-w-[640px]" />;
+  return failed ? <Pre>{diagram}</Pre> : <div ref={ref} tabIndex={0} role="img" aria-label="Components: caller, Bolna speech to text, LLM, text to speech, tool layer, mock API, handoff and reviewer" className="overflow-x-auto [&>svg]:min-w-[640px]" />;
 }
 
 export default function App() {
@@ -170,7 +172,7 @@ export default function App() {
         <Section id="evals" title="Eval dashboard"><Dashboard /></Section>
         <Section id="cost" title="Latency and cost"><Cost /></Section>
         <Section id="hood" title="Under the hood">
-          <ul className="mb-4">{agentModels.map(([part, name]) => <li key={part}><strong>{part}:</strong> {name}</li>)}<li><strong>Languages:</strong> English (default), Hindi</li><li className="break-all"><strong>Agent ID:</strong> {config.agentId}</li><li><strong>API:</strong> Mesa mock API, four tools</li><li><strong>Handoff:</strong> Bolna Transfer Call after a two-line summary</li></ul>
+          <ul className="mb-4">{agentModels.map(([part, name]) => <li key={part}><strong>{part}:</strong> {name}</li>)}<li><strong>Languages:</strong> English (default), Hindi</li><li className="break-all"><strong>Agent ID:</strong> {config.agentId}</li><li><strong>API:</strong> Mesa mock API, four tools</li><li><strong>Handoff:</strong> 2-line summary, transfer line, call ends. Per the instructor, no live transfer in this exam.</li></ul>
           <Diagram />
           <div className="mt-4 space-y-2">{tools.map((t) => (
             <details key={t.name} className="rounded-xl border border-neutral-300 p-4">

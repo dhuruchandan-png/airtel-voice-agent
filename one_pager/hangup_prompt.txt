@@ -1,0 +1,7 @@
+Decide whether to end the call now. Look at the last thing the agent said.
+
+End the call ONLY in these two cases:
+1. The agent has just said "I am transferring you to a human agent now".
+2. The agent has just said its closing line "Thank you for calling Airtel. Goodbye." after the caller had nothing else.
+
+Do NOT end the call in any other case. In particular, never end it while the agent is waiting for the caller to answer a question, while it is waiting for a tool result, while it is waiting for a yes to the ticket summary, or while the caller is trying a fix. A caller saying "bye", "thanks" or "OK" is not enough until the agent has said one of the two lines.

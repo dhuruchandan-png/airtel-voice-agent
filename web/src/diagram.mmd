@@ -18,8 +18,8 @@ flowchart LR
   G -- yes --> A4
   G -- no --> L
   API -- response --> L
-  L -- asked, or two failures --> X[Two-line summary then Transfer Call]
-  X --> H([Human agent decides])
+  L -- asked, or two failures --> X[2-line summary, transfer line, call ends]
+  X --> H([Human handoff, no live transfer in this exam])
   B -. after the call .-> R[Bolna Call History]
   R -. after the call .-> P[GitHub Pages console]
   P -.-> D([Reviewer decides])
