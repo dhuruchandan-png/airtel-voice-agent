@@ -1,0 +1,1 @@
+{"error":"UNAUTHORIZED","message":"Missing or wrong API key. Send the header Authorization: Bearer <CLASS_KEY>."}

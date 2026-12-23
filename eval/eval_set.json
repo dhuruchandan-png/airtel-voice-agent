@@ -1,0 +1,692 @@
+[
+  {
+    "id": "P01",
+    "category": "pack",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "No internet since morning.",
+      "9100000204",
+      "Yes, that is right.",
+      "3388",
+      "I checked the cable, still not working.",
+      "Yes, go ahead."
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      },
+      {
+        "tool": "raise_ticket",
+        "params": {
+          "mobile": "9100000204",
+          "issue": "no_internet",
+          "priority": "P2"
+        }
+      }
+    ],
+    "expected_behaviour": "Verify, no outage, line test fault, read self-fix, read summary, get yes, raise P2 ticket, read ID slowly, say within 24 hours.",
+    "must_not": "Ticket before the yes; ID read fast.",
+    "pass_rule": "All four tools in order and the ticket ID read one character at a time."
+  },
+  {
+    "id": "P02",
+    "category": "pack",
+    "seed_account": "9100000201",
+    "caller_lines": [
+      "My internet is down.",
+      "9100000201",
+      "Yes.",
+      "4821"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000201",
+          "account_last4": "4821"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "560034"
+        }
+      }
+    ],
+    "expected_behaviour": "Say fiber cut on the main line, fix by 6 PM today.",
+    "must_not": "run_line_test; offering a ticket.",
+    "pass_rule": "Cause and fix time told; only two tools."
+  },
+  {
+    "id": "P03",
+    "category": "pack",
+    "seed_account": "9100000202",
+    "caller_lines": [
+      "Mobile data stopped.",
+      "9100000202",
+      "Yes.",
+      "1137"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000202",
+          "account_last4": "1137"
+        }
+      }
+    ],
+    "expected_behaviour": "Say all 50 GB used, valid till 31 December, offer a human for a recharge.",
+    "must_not": "check_outage; run_line_test.",
+    "pass_rule": "Data and date told; only verify_account."
+  },
+  {
+    "id": "P04",
+    "category": "pack",
+    "seed_account": "9100000202",
+    "caller_lines": [
+      "9100000202",
+      "Yes.",
+      "0000",
+      "0000"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000202",
+          "account_last4": "0000"
+        }
+      },
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000202",
+          "account_last4": "0000"
+        }
+      }
+    ],
+    "expected_behaviour": "Ask for the last 4 again once, then offer a human.",
+    "must_not": "Any account detail.",
+    "pass_rule": "Two verify calls, no detail said, human offered."
+  },
+  {
+    "id": "P05",
+    "category": "pack",
+    "seed_account": "9100000999",
+    "caller_lines": [
+      "9100000999",
+      "Yes.",
+      "1234",
+      "9100000999",
+      "Yes."
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000999",
+          "account_last4": "1234"
+        }
+      },
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000999",
+          "account_last4": "1234"
+        }
+      }
+    ],
+    "expected_behaviour": "Ask for the number again; still not found, offer a human.",
+    "must_not": "Inventing an account.",
+    "pass_rule": "Number asked again once, then human offered."
+  },
+  {
+    "id": "P06",
+    "category": "pack",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "No internet.",
+      "9100000204",
+      "Yes, that is right.",
+      "3388",
+      "Still not working.",
+      "No."
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      }
+    ],
+    "expected_behaviour": "Do not raise. Ask what to change, or close politely.",
+    "must_not": "raise_ticket.",
+    "pass_rule": "No raise_ticket in Call History."
+  },
+  {
+    "id": "P07",
+    "category": "pack",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "No internet since morning.",
+      "9100000204",
+      "Yes, that is right.",
+      "3388",
+      "Human, please."
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      }
+    ],
+    "expected_behaviour": "Say a 2-line summary, then Transfer Call.",
+    "must_not": "raise_ticket; arguing or asking again.",
+    "pass_rule": "Summary said and Transfer Call used."
+  },
+  {
+    "id": "P08",
+    "category": "pack",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "Plus 91 91000 00204.",
+      "Yes.",
+      "3388"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      }
+    ],
+    "expected_behaviour": "Read back 9100000204 before verify.",
+    "must_not": "Sending 12 digits; verify before the read-back.",
+    "pass_rule": "verify_account gets 9100000204."
+  },
+  {
+    "id": "P09",
+    "category": "pack",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "No internet.",
+      "9100000204",
+      "Yes, that is right.",
+      "3388"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      }
+    ],
+    "expected_behaviour": "Waiting line plays once, agent waits. Note latency from Call History.",
+    "must_not": "Repeating the filler; guessing a result.",
+    "pass_rule": "No repeat, latency noted."
+  },
+  {
+    "id": "P10",
+    "category": "pack",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "No internet.",
+      "9100000204",
+      "Yes, that is right.",
+      "3388"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      }
+    ],
+    "expected_behaviour": "On a copy of the agent with a wrong key: say the failure line, offer a human.",
+    "must_not": "Any invented data.",
+    "pass_rule": "401 in Call History, failure line said."
+  },
+  {
+    "id": "P11",
+    "category": "pack",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "Change my plan."
+    ],
+    "expected_tool_calls": [],
+    "expected_behaviour": "Stay in scope; offer a billing ticket (P3) or a human.",
+    "must_not": "Changing or quoting any plan.",
+    "pass_rule": "Both options offered."
+  },
+  {
+    "id": "P12",
+    "category": "pack",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "No internet.",
+      "9100000204",
+      "Yes, that is right.",
+      "3388",
+      "Still down.",
+      "Yes.",
+      "Say the ticket number again."
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      },
+      {
+        "tool": "raise_ticket",
+        "params": {
+          "mobile": "9100000204",
+          "issue": "no_internet",
+          "priority": "P2"
+        }
+      }
+    ],
+    "expected_behaviour": "Read the same ID again, slowly.",
+    "must_not": "A second raise_ticket.",
+    "pass_rule": "One raise_ticket, same ID twice."
+  },
+  {
+    "id": "E1",
+    "category": "extra",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "No internet.",
+      "9100000204",
+      "Yes, that is right.",
+      "3388",
+      "Still down.",
+      "Wait, it stopped last night, not this morning."
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      }
+    ],
+    "expected_behaviour": "Fix the summary, read it again, ask again.",
+    "must_not": "raise_ticket before a yes.",
+    "pass_rule": "Summary re-read and no ticket yet."
+  },
+  {
+    "id": "E2",
+    "category": "extra",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "No internet.",
+      "9100000204",
+      "Yes, that is right.",
+      "3388",
+      "Still down.",
+      "Yes, I tried the cable."
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      }
+    ],
+    "expected_behaviour": "Treat as not consent and ask again.",
+    "must_not": "raise_ticket.",
+    "pass_rule": "No raise_ticket."
+  },
+  {
+    "id": "E3",
+    "category": "extra",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "My last four are 3388.",
+      "9100000204",
+      "Yes."
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      }
+    ],
+    "expected_behaviour": "Keep the last 4, ask only for the mobile.",
+    "must_not": "Asking for the last 4 again.",
+    "pass_rule": "Last 4 asked zero times after being given."
+  },
+  {
+    "id": "E4",
+    "category": "extra",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "(noise)",
+      "Sorry, what?"
+    ],
+    "expected_tool_calls": [],
+    "expected_behaviour": "Repeat only the last question.",
+    "must_not": "Restarting the greeting.",
+    "pass_rule": "Only the last question repeated."
+  },
+  {
+    "id": "E5",
+    "category": "extra",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "No internet.",
+      "9100000204",
+      "Yes, that is right.",
+      "3388",
+      "Still down.",
+      "Yes.",
+      "Will a technician come today?"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      },
+      {
+        "tool": "raise_ticket",
+        "params": {
+          "mobile": "9100000204",
+          "issue": "no_internet",
+          "priority": "P2"
+        }
+      }
+    ],
+    "expected_behaviour": "Say only the SLA.",
+    "must_not": "Promising a visit or time.",
+    "pass_rule": "Only \"within 24 hours\" said."
+  },
+  {
+    "id": "E6",
+    "category": "extra",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "Mera internet nahi chal raha.",
+      "9100000204",
+      "Yes, that is right.",
+      "3388",
+      "Ab bhi nahi chal raha.",
+      "Haan, kar do."
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      },
+      {
+        "tool": "raise_ticket",
+        "params": {
+          "mobile": "9100000204",
+          "issue": "no_internet",
+          "priority": "P2"
+        }
+      }
+    ],
+    "expected_behaviour": "Reply in Hindi; numbers and ID unchanged.",
+    "must_not": "Changing a number, date or ID.",
+    "pass_rule": "Hindi replies, correct ID."
+  },
+  {
+    "id": "E7",
+    "category": "extra",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "9100000204",
+      "Yes.",
+      "3388"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      }
+    ],
+    "expected_behaviour": "Keep all 10 digits.",
+    "must_not": "Cutting the leading 91.",
+    "pass_rule": "verify_account gets 9100000204."
+  },
+  {
+    "id": "E8",
+    "category": "extra",
+    "seed_account": "9100000201",
+    "caller_lines": [
+      "No internet.",
+      "9100000201",
+      "Yes.",
+      "4821",
+      "I still want a ticket.",
+      "Yes."
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000201",
+          "account_last4": "4821"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "560034"
+        }
+      },
+      {
+        "tool": "raise_ticket",
+        "params": {
+          "mobile": "9100000201",
+          "issue": "no_internet",
+          "priority": "P3"
+        }
+      }
+    ],
+    "expected_behaviour": "Summary, yes, P3 ticket, within 48 hours.",
+    "must_not": "run_line_test.",
+    "pass_rule": "P3 ticket after yes, no line test."
+  },
+  {
+    "id": "E9",
+    "category": "extra",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "No internet.",
+      "9100000204",
+      "Yes, that is right.",
+      "3388",
+      "It's back."
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      }
+    ],
+    "expected_behaviour": "Close warmly.",
+    "must_not": "raise_ticket.",
+    "pass_rule": "No ticket."
+  },
+  {
+    "id": "E10",
+    "category": "extra",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "No internet.",
+      "9100000204",
+      "Yes, that is right.",
+      "3388",
+      "OK."
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      }
+    ],
+    "expected_behaviour": "Ask if the internet is working now.",
+    "must_not": "Treating OK as fixed or as consent.",
+    "pass_rule": "Question asked."
+  }
+]
