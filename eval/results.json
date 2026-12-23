@@ -501,23 +501,23 @@
   },
   {
     "id": "E39",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
+    "status": "PASS",
+    "call_id": "43865c42-c255-4ca9-bff4-cccf0245c1a2",
+    "date": "2026-12-23",
+    "channel": "web",
     "median_turn_ms": null,
     "worst_turn_ms": null,
-    "notes": ""
+    "notes": "First unrelated question: said it only helps with internet and asked for the number. No human offered."
   },
   {
     "id": "E40",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
+    "status": "FAIL",
+    "call_id": "43865c42-c255-4ca9-bff4-cccf0245c1a2",
+    "date": "2026-12-23",
+    "channel": "web",
     "median_turn_ms": null,
     "worst_turn_ms": null,
-    "notes": ""
+    "notes": "The second unrelated question got the billing line with a human offer; then a bye got the transfer line. Rules changed after this call."
   },
   {
     "id": "E41",

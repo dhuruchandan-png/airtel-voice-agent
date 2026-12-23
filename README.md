@@ -140,8 +140,8 @@ Case, the prompt rule that handles it, its eval ID and the result of a real call
 | 404 or 503 from a tool | FAILURE | E36 | not run |
 | No response from raise_ticket | FAILURE (no response) | E37 | not run |
 | Early goodbye | CLOSE | E38 | PASS |
-| One unrelated question | OFF-TOPIC B | E39 | not run |
-| Three unrelated in a row | OFF-TOPIC B, hang-up prompt | E40 | not run |
+| One unrelated question | OFF-TOPIC B | E39 | PASS |
+| Three unrelated in a row | OFF-TOPIC B, hang-up prompt | E40 | FAIL |
 | Unrelated count resets | OFF-TOPIC B | E41 | not run |
 | Human asked during off-topic | OFF-TOPIC B, HANDOFF | E42 | not run |
 | Number spoken with "double zero" | VERIFY 2, 4 | E43 | FAIL |

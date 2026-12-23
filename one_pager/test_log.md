@@ -1,6 +1,6 @@
 # Test log (generated from eval/results.json)
 
-Run: 9 of 66. Passed: 5 of 9 run.
+Run: 11 of 66. Passed: 6 of 11 run.
 
 | ID | Status | Date | Channel | Call ID | Median ms | Worst ms | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -54,8 +54,8 @@ Run: 9 of 66. Passed: 5 of 9 run.
 | E36 | not_run |  |  |  |  |  |  |
 | E37 | not_run |  |  |  |  |  |  |
 | E38 | PASS | 2026-12-23 | web | baed5ff5-fe34-4874-a6ce-b479144a6ad0 |  |  | Caller gave up; closing line only and the call ended by itself. Run with the Gemma model, before the switch to gpt-4.1-mini. |
-| E39 | not_run |  |  |  |  |  |  |
-| E40 | not_run |  |  |  |  |  |  |
+| E39 | PASS | 2026-12-23 | web | 43865c42-c255-4ca9-bff4-cccf0245c1a2 |  |  | First unrelated question: said it only helps with internet and asked for the number. No human offered. |
+| E40 | FAIL | 2026-12-23 | web | 43865c42-c255-4ca9-bff4-cccf0245c1a2 |  |  | The second unrelated question got the billing line with a human offer; then a bye got the transfer line. Rules changed after this call. |
 | E41 | not_run |  |  |  |  |  |  |
 | E42 | not_run |  |  |  |  |  |  |
 | E43 | FAIL | 2026-12-23 | web | 6b0a1b99-478c-416a-acdd-5d5bfb4ff30b |  |  | A number with triple zero was accepted only on the third try; Asha miscounted the digits. The tool then got the right number. Rule changed after this call. |
