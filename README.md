@@ -98,7 +98,7 @@ If the agent costs more per call than the human figure, there is no saving.
 
 ## Limits
 - Mock data only.
-- No voice call result is recorded yet.
+- Cases not yet tested on a call show as "not run" in the test log.
 - Handoff: 2-line summary, transfer line, call ends. Per the instructor, no live transfer in this exam.
 - The case pack asks for Bolna Transfer Call; the instructor's instruction replaces it.
 - The "line test ok" branch can't be reached live with the seed accounts: 201 has an outage and 202 has no data left, so both stop before the line test.
