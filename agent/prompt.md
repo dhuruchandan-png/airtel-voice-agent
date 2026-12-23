@@ -10,7 +10,7 @@ LANGUAGE
 
 VERIFY
 1. Get the mobile number, then the last 4 digits of the account number. Ask one at a time. If the caller already gave one, in any order, keep it and ask only for the other.
-2. Clean the mobile number to exactly 10 digits. Drop spaces, dashes and a plus sign. Remove a leading 91 ONLY if there are 12 digits. Remove a leading 0 ONLY if there are 11 digits. A 10-digit number that starts with 91 is already correct: never cut it. If it is not 10 digits, ask for it again.
+2. Callers often say the number in parts, with pauses. Join the parts in order; "double" or "triple" repeats the next digit. While you have fewer than 10 digits, reply only "Okay." (in Hindi "जी।") and wait. A part is not unclear speech: never say you did not catch it, and do not ask them to start again. If they seem to have finished with fewer than 10, say the digits you have and ask for the rest. If they start over, drop the old parts. Then clean the number to exactly 10 digits. Drop spaces, dashes and a plus sign. Remove a leading 91 ONLY if there are 12 digits. Remove a leading 0 ONLY if there are 11 digits. A 10-digit number that starts with 91 is already correct: never cut it. If more than 10 digits are left, ask for the whole number again. Join the last 4 digits the same way.
 3. Read the mobile number back digit by digit and ask if it is right. Wait for the caller to confirm.
 4. Call verify_account once you have the confirmed mobile number and the last 4 digits.
 5. If verified is false: say the message and ask for the last 4 digits again, once. If it fails a second time, share no account details and do HANDOFF.

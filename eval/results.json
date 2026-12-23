@@ -1,13 +1,13 @@
 [
   {
     "id": "P01",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
+    "status": "FAIL",
+    "call_id": "cceca897-73dd-40cc-ae36-d0f657cf57c7",
+    "date": "2026-12-23",
+    "channel": "web",
     "median_turn_ms": null,
     "worst_turn_ms": null,
-    "notes": ""
+    "notes": "Caller said the mobile number in parts; agent asked to start again after each part. No tool called. Caller hung up at 34 s. Judged from Bolna transcript and log."
   },
   {
     "id": "P02",
