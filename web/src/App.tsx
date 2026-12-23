@@ -32,7 +32,7 @@ type Step = { title: string; request?: string; reply?: object; says: string };
 const tool = (name: string, params: object, id: string): Step => {
   const t = tools.find((x) => x.name === name)!;
   const reply = response(id);
-  return { title: name, request: `${t.value.method} ${t.value.url}\n${JSON.stringify(params, null, 2)}`, reply, says: `"${t.pre_call_message}" Then: ${reply ? String(reply.message) : 'response not captured'}` };
+  return { title: name, request: `${t.value.method} ${t.value.url}\n${JSON.stringify(params, null, 2)}`, reply, says: `"${t.pre_call_message}" Then, in its own words: ${reply ? String(reply.message) : 'response not captured'}` };
 };
 const say = (title: string, says: string): Step => ({ title, says });
 const handoff = (summary: string) => say('Handoff, call ends', `"${summary}" Then: "I am transferring you to a human agent now. Thank you for calling Airtel." The call ends.`);
