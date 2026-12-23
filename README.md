@@ -46,7 +46,7 @@ flowchart LR
 |---|---|---|
 | Voice | Bolna | Required by the case; runs STT, LLM, TTS, tools and call hang-up |
 | STT | English: Deepgram nova-3. Hindi and Hinglish: Deepgram nova-3 (hi) | saaras is built for code-mixed Indian speech; the earlier Hindi model lost digits |
-| LLM | OpenAI gpt-4.1-mini | Gemma was faster and cheaper but sent wrong digits to a tool on a test call |
+| LLM | OpenAI gpt-4.1 | Gemma and gpt-4.1-mini both got spoken digits wrong on test calls |
 | TTS | ElevenLabs eleven_flash_v2_5, voice "Alka S", for both languages | One Indian female voice; the fastest model. Sarvam was tried and started speaking more slowly |
 | Languages | English (default), Hindi, Hinglish | Switches when the caller does |
 | Data | Mesa mock API | Required by the case |
@@ -162,7 +162,7 @@ Case, the prompt rule that handles it, its eval ID and the result of a real call
 <!-- coverage:end -->
 
 ## Latency and cost
-[one_pager/latency_cost.md](one_pager/latency_cost.md). Web calls on 2026-12-23, on earlier settings, cost 3.5 US cents a minute. The one call on gpt-4.1-mini billed 5.5 cents a minute.
+[one_pager/latency_cost.md](one_pager/latency_cost.md). Web calls on 2026-12-23, on earlier settings, cost 3.5 US cents a minute. The one call on gpt-4.1-mini billed 5.5 cents a minute. gpt-4.1 is not yet measured and is likely to cost more.
 
 Human cost per call (**estimate**): about ₹100, from a vendor rate of ₹25–30 per productive minute × about 4 minutes per call (source: edesy, as used in the pitch deck; not independently checked).
 
@@ -175,7 +175,7 @@ If the agent costs more per call than the human figure, there is no saving.
 
 ## Limits
 
-- One call on the latest prompt and settings (83ea8237) failed at the mobile number. Number capture is not reliable. Tool waiting lines play in English even in a Hindi call.
+- The mobile number failed on calls with gpt-4.1-mini (83ea8237, c96a4256). The switch to gpt-4.1 and the new number rules are not yet tested on a call. Tool waiting lines play in English even in a Hindi call.
 - Mock data only.
 - Cases not yet tested on a call show as "not run" in the test log.
 - Handoff: 2-line summary, transfer line, call ends. Per the instructor, no live transfer in this exam.

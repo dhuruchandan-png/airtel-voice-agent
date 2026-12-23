@@ -17,6 +17,6 @@ Agent ID: `0baed40f-9b1b-404e-9a95-b96e6d6aff41`
 | Part | English (default) | Hindi |
 |---|---|---|
 | STT | Deepgram nova-3 (en) | Deepgram nova-3 (hi) (hi) |
-| LLM | OpenAI gpt-4.1-mini | same |
+| LLM | OpenAI gpt-4.1 | same |
 | TTS | ElevenLabs eleven_flash_v2_5, voice "Alka S", speed 0.9, stability 0.45 | same |
 Language switch trigger: caller asks only (`language_switch_trigger: caller_requested`). Transcriber: Deepgram nova-3, `en` and `hi` (Bolna rejects `multi` for this model). Hang-up prompt: `agent/hangup_prompt.txt`.
