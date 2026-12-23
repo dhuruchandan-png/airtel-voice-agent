@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, cpSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, cpSync, mkdirSync, existsSync } from 'node:fs';
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const set = read('eval/eval_set.json');
 const results = Object.fromEntries(read('eval/results.json').map((r) => [r.id, r]));
@@ -19,3 +19,31 @@ writeFileSync('one_pager/test_log.md', `# Test log (generated from eval/results.
   ['ID', 'Status', 'Date', 'Channel', 'Call ID', 'Median ms', 'Worst ms', 'Notes'],
   set.map(({ id }) => { const r = results[id]; return [id, r.status, r.date, r.channel, r.call_id, r.median_turn_ms, r.worst_turn_ms, r.notes]; })) + '\n');
 console.log('docs built');
+
+const csv = (p) => {
+  if (!existsSync(p)) return [];
+  const [head, ...rows] = readFileSync(p, 'utf8').trim().split('\n').map((l) => l.split(','));
+  return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+};
+const calls = csv('data/calls.csv').filter((c) => Number(c.total_inr) > 0);
+const turns = csv('data/turn_latency.csv').map((t) => Number(t.sum_ms_approx)).filter((n) => n > 0).sort((a, b) => a - b);
+const median = turns.length ? Math.round((turns[(turns.length - 1) >> 1] + turns[turns.length >> 1]) / 2) : null;
+const official = Object.values(results).filter((r) => r.median_turn_ms || r.worst_turn_ms);
+const cost = (key) => (calls.length ? `Rs ${(calls.reduce((s, c) => s + Number(c[key]), 0) / calls.length).toFixed(2)}` : 'not measured yet');
+writeFileSync('one_pager/latency_cost.md', `# Latency and cost
+
+## Latency
+Approximate (STT + LLM + TTS per turn, from data/turn_latency.csv, ${turns.length} turns):
+- Median: ${median === null ? 'not measured yet' : `${median} ms`}
+- Worst: ${turns.length ? `${Math.round(turns.at(-1))} ms` : 'not measured yet'}
+
+Official figures are the ones in Bolna Call History:
+
+${official.length ? table(['ID', 'Median ms', 'Worst ms'], official.map((r) => [r.id, r.median_turn_ms, r.worst_turn_ms])) : 'Not measured yet.'}
+
+## Cost per call
+Average of ${calls.length} calls from Bolna cost_breakdown (US cents), at Rs 92 per dollar (the rate implied by Bolna's price page: 4 cents = Rs 3.68).
+
+${table(['Part', 'Cost'], [['STT', cost('transcriber_inr')], ['LLM', cost('llm_inr')], ['TTS', cost('synthesizer_inr')], ['Telephony', cost('network_inr')], ['Platform', cost('platform_inr')], ['Total', cost('total_inr')], ['Human agent', 'NOT GIVEN']])}
+`);
+console.log('latency_cost built');
