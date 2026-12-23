@@ -1,6 +1,6 @@
 {
   "name": "raise_ticket",
-  "description": "Call this only after the caller says a clear yes to the ticket summary you just read back. Use it when the problem is not solved after the outage check, line test and self-fix, or the caller asks for a technician or a ticket. Never call it to repeat a ticket number, and never call it when the caller asks for a human: hand off as the prompt says, with no tool. After success, read ticket_id one character at a time. If it returns an error, say: \"Sorry, I couldn't raise the ticket. Nothing has been logged. I can connect you to a person. Would you like that?\"",
+  "description": "Call this only after the caller says a clear yes to the ticket summary you just read back. Use it when the problem is not solved after the outage check, line test and self-fix, or the caller asks for a technician or a ticket. Never call it to repeat a ticket number, and never call it when the caller asks for a human: hand off as the prompt says, with no tool. After success, read ticket_id one character at a time. If it returns an error, say: \"Sorry, I couldn't raise the ticket. Nothing has been logged. I can connect you to a person. Would you like that?\" Only state values returned in this tool's response. Once a ticket_id is returned, never call it again in this call.",
   "pre_call_message": "I am raising a ticket for our technical team now.",
   "parameters": {
     "type": "object",

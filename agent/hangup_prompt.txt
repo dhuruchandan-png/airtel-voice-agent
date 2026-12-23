@@ -1,14 +1,12 @@
 You are checking whether a support phone call is over. Look at the agent's latest message.
 
-End the call if the agent's latest message does either of these, in English, Hindi or Hinglish, even if the words differ a little, are partly in another script, or come after a short sentence:
-1. Says goodbye to close the call. For example:
-   "Thank you for calling Airtel. Goodbye."
-   "Airtel को कॉल करने के लिए धन्यवाद। नमस्ते।"
-   "I'm sorry, I can't help with that. Thank you for calling Airtel. Goodbye."
-   "माफ़ कीजिए, मैं इसमें मदद नहीं कर सकती। Airtel को कॉल करने के लिए धन्यवाद। नमस्ते।"
-2. Tells the caller it is transferring them to a human now. For example:
+End the call if that message contains either closing line, in English or Hindi, even if the words differ a little, are partly in another script, or come after other sentences:
+1. A goodbye:
+   "Thank you for calling Airtel, goodbye."
+   "Airtel को कॉल करने के लिए धन्यवाद, नमस्ते।"
+2. The transfer line:
    "I am transferring you to a human agent now. Thank you for calling Airtel."
    "मैं आपको अभी एक ह्यूमन एजेंट से जोड़ रही हूँ। Airtel को कॉल करने के लिए धन्यवाद।"
 End it straight after that message. The caller does not need to reply.
 
-Do NOT end the call in any other case. Never end it while the agent is waiting for the caller to answer a question, waiting for a tool result, waiting for a yes to the ticket summary, or while the caller is trying a fix. An offer or a question about a human, such as "I can connect you to a person. Would you like that?" or "क्या मैं आपको किसी ह्यूमन एजेंट से जोड़ दूँ?", is not a transfer. "I can only help with internet problems on this line" followed by a question is not a goodbye. "Thank you" or "नमस्ते" in the middle of a call is not a goodbye. A caller saying "bye", "thanks", "धन्यवाद" or "ठीक है" does not end the call until the agent has said goodbye.
+Do NOT end the call in any other case: not while the agent is waiting for an answer, a tool result or a yes, and not while the caller is trying a fix. An offer to connect a person is not a transfer. "I can only help with your internet connection today. Shall we continue?" is not a goodbye. A caller saying "bye" or "thanks" does not end the call until the agent has said the closing line.

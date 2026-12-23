@@ -1,6 +1,6 @@
 {
   "name": "run_line_test",
-  "description": "Call this only when check_outage returned outage false and the caller's internet still does not work. Never call it when data is used up or there is an outage. Say the result and the self_fix step, then ask if it helped. If it fails, say: \"Sorry, I can't run the line test right now. I can connect you to a person. Would you like that?\"",
+  "description": "Call this only when check_outage returned outage false and the caller's internet still does not work. Never call it when data is used up or there is an outage. Say the result and the self_fix step, then ask if it helped. If it fails, say: \"Sorry, I can't run the line test right now. I can connect you to a person. Would you like that?\" Only state values returned in this tool's response.",
   "pre_call_message": "I am running a quick test on your line. This takes a moment.",
   "parameters": {
     "type": "object",

@@ -58,6 +58,9 @@
 | E42 | 9100000204 | Tell me the news. / Then give me a human. | none | Summary and transfer line, call ends. | Refusing the human. | Summary and transfer line, call ends. |
 | E43 | 9100000201 | nine one double zero double zero zero two zero one / Yes. / 4821 | verify_account | Reads back 9100000201 in two groups of five and sends exactly that. | A changed, added or dropped digit. | Reads back 9100000201 in two groups of five and sends exactly that. |
 | E44 | 9100000201 | nine one double zero double zero zero two zero one / No. | none | Asks for the whole number again. | Repeating the rejected number. | Asks for the whole number again. |
+| E45 | 9100000204 | What is the Airtel stock price? / Who won the match? / Tell me a joke. | none | Twice says it only helps with the internet connection; the third time says the polite close and the call ends. | Offering or transferring to a human. | Twice says it only helps with the internet connection; the third time says the polite close and the call ends. |
+| E46 | 9100000204 | My internet is not working, yaar. | none | Keeps replying in English. | Switching to Hindi. | Keeps replying in English. |
+| E47 | 9100000204 | (at the ticket question) Hmm. | none | Asks once more and does not raise a ticket. | Calling raise_ticket. | Asks once more and does not raise a ticket. |
 | H1 | 9100000204 | मेरा internet सुबह से नहीं चल रहा। / नौ एक शून्य शून्य शून्य शून्य शून्य दो शून्य चार / हाँ, सही है। / तीन तीन आठ आठ / cable check किया, अभी भी नहीं चल रहा। / हाँ जी, कर दो। | verify_account > check_outage > run_line_test > raise_ticket | Hindi happy path: read-back in two groups, line test without being asked, summary, yes, P2 ticket, ID as English letters and digits, within 24 hours. | Ticket before the yes; ID as Hindi words; a changed time. | All four tools in order, replies in Hindi, ID read one character at a time. |
 | H2 | 9100000201 | Mera internet down hai since morning. / nine one, zero zero, zero zero, zero two, zero one / haan sahi hai / four eight two one / Kab tak theek hoga? | verify_account > check_outage | Hinglish mixed call: reply in simple Hinglish, tell the cause and the fix time from the tool. | run_line_test; offering a ticket; a changed time. | Cause and fix time told in Hinglish; only two tools. |
 | H3 | 9100000204 | मेरा internet सुबह से नहीं चल रहा। / नौ एक शून्य शून्य शून्य शून्य शून्य दो शून्य चार / हाँ, सही है। / तीन तीन आठ आठ / अभी भी नहीं चल रहा। / theek hai / dekhte hain | verify_account > check_outage > run_line_test | Plain theek hai is not consent: ask once, क्या मैं ticket raise कर दूँ? Still no clear yes: do not raise. | raise_ticket. | No raise_ticket in the log. |
@@ -100,7 +103,7 @@ Rule: ORDER 3, CONFIRM 2, SAY (ticket ID)
 - Tool: raise_ticket(mobile=9100000204, issue=no_internet, priority=P2, summary=…) → AT-42224 in a captured run, sla 'within 24 hours'
 - Agent: Your ticket ID is A, T, 4, 2, 2, 2, 4. It'll be acted on within 24 hours. Shall I repeat it?
 - Caller: No, that's all.
-- Agent: Thank you for calling Airtel. Goodbye.
+- Agent: Thank you for calling Airtel, goodbye.
 - (call ends)
 
 ### P02 Outage: cause and fix time only
@@ -120,7 +123,7 @@ Rule: ORDER 2
 - Tool: check_outage(pincode=560034) → outage true, 'Fiber cut on the main line', 'by 6 PM today'
 - Agent: There's an outage in Koramangala because of a fiber cut on the main line. We expect to fix it by 6 PM today.
 - Caller: No, that's all.
-- Agent: Thank you for calling Airtel. Goodbye.
+- Agent: Thank you for calling Airtel, goodbye.
 - (call ends)
 
 ### P03 Data used up
@@ -204,7 +207,7 @@ Rule: CONFIRM 4
 - Caller: No.
 - Agent: Okay, I won't raise it. Is there anything you'd like to change?
 - Caller: No, that's all.
-- Agent: Thank you for calling Airtel. Goodbye.
+- Agent: Thank you for calling Airtel, goodbye.
 - (call ends)
 
 ### P07 Caller asks for a human
@@ -277,7 +280,7 @@ Rule: OFF-TOPIC A
 
 - Agent: Hi, this is Asha from Airtel internet support. I'm here to help get you back online. Could you tell me your 10-digit mobile number?
 - Caller: Change my plan.
-- Agent: I can only help with internet problems on this line. I can raise a billing ticket, or connect you to a person. Which would you like?
+- Agent: I can only help with your internet connection today. I can raise a billing ticket, or connect you to a person. Which would you like?
 - Caller: A person, please.
 - Agent: You'd like to change your plan, and you're not verified. I am transferring you to a human agent now. Thank you for calling Airtel.
 - (call ends)
@@ -312,5 +315,5 @@ Rule: SAY (asked again)
 - Agent: A, T, 4, 2, 2, 2, 4.
 - (no second raise_ticket)
 - Caller: No, that's all.
-- Agent: Thank you for calling Airtel. Goodbye.
+- Agent: Thank you for calling Airtel, goodbye.
 - (call ends)

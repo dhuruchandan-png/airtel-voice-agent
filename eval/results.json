@@ -560,6 +560,36 @@
     "notes": "Repeated the rejected number three times. Run with the Gemma model, before the switch to gpt-4.1-mini."
   },
   {
+    "id": "E45",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E46",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E47",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
     "id": "H1",
     "status": "not_run",
     "call_id": "",

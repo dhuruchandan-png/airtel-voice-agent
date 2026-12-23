@@ -1,6 +1,6 @@
 # Test log (generated from eval/results.json)
 
-Run: 11 of 66. Passed: 6 of 11 run.
+Run: 11 of 69. Passed: 6 of 11 run.
 
 | ID | Status | Date | Channel | Call ID | Median ms | Worst ms | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -60,6 +60,9 @@ Run: 11 of 66. Passed: 6 of 11 run.
 | E42 | not_run |  |  |  |  |  |  |
 | E43 | FAIL | 2026-12-23 | web | 6b0a1b99-478c-416a-acdd-5d5bfb4ff30b |  |  | A number with triple zero was accepted only on the third try; Asha miscounted the digits. The tool then got the right number. Rule changed after this call. |
 | E44 | FAIL | 2026-12-23 | web | 314f0304-a83e-43b4-8447-17be0cc1a70d |  |  | Repeated the rejected number three times. Run with the Gemma model, before the switch to gpt-4.1-mini. |
+| E45 | not_run |  |  |  |  |  |  |
+| E46 | not_run |  |  |  |  |  |  |
+| E47 | not_run |  |  |  |  |  |  |
 | H1 | not_run |  |  |  |  |  | Not run since the change. An earlier Hindi attempt (047ae65d) on the old speech-to-text lost a digit of the number. |
 | H2 | not_run |  |  |  |  |  |  |
 | H3 | not_run |  |  |  |  |  |  |

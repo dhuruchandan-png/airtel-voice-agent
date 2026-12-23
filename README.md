@@ -45,7 +45,7 @@ flowchart LR
 | Part | Choice | Why |
 |---|---|---|
 | Voice | Bolna | Required by the case; runs STT, LLM, TTS, tools and call hang-up |
-| STT | English: Deepgram nova-3. Hindi and Hinglish: Sarvam saaras:v4 | saaras is built for code-mixed Indian speech; the earlier Hindi model lost digits |
+| STT | English: Deepgram nova-3. Hindi and Hinglish: Deepgram nova-3 (hi) | saaras is built for code-mixed Indian speech; the earlier Hindi model lost digits |
 | LLM | OpenAI gpt-4.1-mini | Gemma was faster and cheaper but sent wrong digits to a tool on a test call |
 | TTS | ElevenLabs eleven_flash_v2_5, voice "Alka S", for both languages | One Indian female voice; the fastest model. Sarvam was tried and started speaking more slowly |
 | Languages | English (default), Hindi, Hinglish | Switches when the caller does |
@@ -146,6 +146,9 @@ Case, the prompt rule that handles it, its eval ID and the result of a real call
 | Human asked during off-topic | OFF-TOPIC B, HANDOFF | E42 | not run |
 | Number spoken with "double zero" | VERIFY 2, 4 | E43 | FAIL |
 | Caller says no to the read-back | VERIFY 4 | E44 | FAIL |
+| Off-topic three times | OFF-TOPIC | E45 | not run |
+| One Hindi word in English speech | LANGUAGE | E46 | not run |
+| "Hmm" at the ticket question | FLOW g | E47 | not run |
 | Hindi happy path | LANGUAGE, CONFIRM 2 | H1 | not run |
 | Hinglish outage | LANGUAGE, ORDER 2 | H2 | not run |
 | "theek hai" is not a yes | CONFIRM 3 | H3 | not run |
@@ -171,6 +174,8 @@ Human cost per call (**estimate**): about ₹100, from a vendor rate of ₹25–
 If the agent costs more per call than the human figure, there is no saving.
 
 ## Limits
+
+- The latest prompt, 0.9 voice speed, Deepgram Hindi transcriber and ask-only language switch are not yet tested on a call. Tool waiting lines play in English even in a Hindi call.
 - Mock data only.
 - Cases not yet tested on a call show as "not run" in the test log.
 - Handoff: 2-line summary, transfer line, call ends. Per the instructor, no live transfer in this exam.
@@ -202,6 +207,6 @@ node scripts/validate_tools.mjs && scripts/smoke_api.sh
 node scripts/pull_calls.mjs
 ```
 
-5. Call buttons: put `agentId`, the `pk_` widget key and the phone number in `web/src/config.json`, then push. In Bolna (Developers > Web widget) allow the domains `dhuruchandan-png.github.io` and `localhost`. Never put the `bn-` API key there.
+5. Call buttons: put `agentId`, the `pk_` widget key and the phone number in `web/src/config.json`, then push. In Bolna (Developers > Web widget) allow the domains `dhuruchandan-png.github.io` and `localhost`. Never put the private API API key there.
 
 Delete the Bolna API key on Bolna's API Keys page after grading.

@@ -1,6 +1,6 @@
 {
   "name": "check_outage",
-  "description": "Call this only after verify_account returned verified true and data_left_gb is above 0, with the pincode from that result. If outage is true, tell the caller the cause and the fix time and do not troubleshoot. If it fails, say: \"Sorry, I can't check for outages right now. I can connect you to a person. Would you like that?\"",
+  "description": "Call this only after verify_account returned verified true and data_left_gb is above 0, with the pincode from that result. If outage is true, tell the caller the cause and the fix time and do not troubleshoot. If it fails, say: \"Sorry, I can't check for outages right now. I can connect you to a person. Would you like that?\" Only state values returned in this tool's response.",
   "pre_call_message": "Let me check for any network issue in your area.",
   "parameters": {
     "type": "object",

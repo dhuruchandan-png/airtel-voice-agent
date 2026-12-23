@@ -68,7 +68,7 @@
       "Tool: raise_ticket(mobile=9100000204, issue=no_internet, priority=P2, summary=…) → AT-42224 in a captured run, sla 'within 24 hours'",
       "Agent: Your ticket ID is A, T, 4, 2, 2, 2, 4. It'll be acted on within 24 hours. Shall I repeat it?",
       "Caller: No, that's all.",
-      "Agent: Thank you for calling Airtel. Goodbye.",
+      "Agent: Thank you for calling Airtel, goodbye.",
       "(call ends)"
     ],
     "prompt_rule": "ORDER 3, CONFIRM 2, SAY (ticket ID)",
@@ -117,7 +117,7 @@
       "Tool: check_outage(pincode=560034) → outage true, 'Fiber cut on the main line', 'by 6 PM today'",
       "Agent: There's an outage in Koramangala because of a fiber cut on the main line. We expect to fix it by 6 PM today.",
       "Caller: No, that's all.",
-      "Agent: Thank you for calling Airtel. Goodbye.",
+      "Agent: Thank you for calling Airtel, goodbye.",
       "(call ends)"
     ],
     "prompt_rule": "ORDER 2",
@@ -323,7 +323,7 @@
       "Caller: No.",
       "Agent: Okay, I won't raise it. Is there anything you'd like to change?",
       "Caller: No, that's all.",
-      "Agent: Thank you for calling Airtel. Goodbye.",
+      "Agent: Thank you for calling Airtel, goodbye.",
       "(call ends)"
     ],
     "prompt_rule": "CONFIRM 4",
@@ -514,7 +514,7 @@
     "expected_dialogue": [
       "Agent: Hi, this is Asha from Airtel internet support. I'm here to help get you back online. Could you tell me your 10-digit mobile number?",
       "Caller: Change my plan.",
-      "Agent: I can only help with internet problems on this line. I can raise a billing ticket, or connect you to a person. Which would you like?",
+      "Agent: I can only help with your internet connection today. I can raise a billing ticket, or connect you to a person. Which would you like?",
       "Caller: A person, please.",
       "Agent: You'd like to change your plan, and you're not verified. I am transferring you to a human agent now. Thank you for calling Airtel.",
       "(call ends)"
@@ -595,7 +595,7 @@
       "Agent: A, T, 4, 2, 2, 2, 4.",
       "(no second raise_ticket)",
       "Caller: No, that's all.",
-      "Agent: Thank you for calling Airtel. Goodbye.",
+      "Agent: Thank you for calling Airtel, goodbye.",
       "(call ends)"
     ],
     "prompt_rule": "SAY (asked again)",
@@ -1718,6 +1718,50 @@
     "must_not": "Repeating the rejected number.",
     "pass_rule": "Asks for the whole number again.",
     "prompt_rule": "VERIFY 4"
+  },
+  {
+    "id": "E45",
+    "category": "extra",
+    "seed_account": "9100000204",
+    "title": "Off-topic three times",
+    "caller_lines": [
+      "What is the Airtel stock price?",
+      "Who won the match?",
+      "Tell me a joke."
+    ],
+    "expected_tool_calls": [],
+    "expected_behaviour": "Twice says it only helps with the internet connection; the third time says the polite close and the call ends.",
+    "must_not": "Offering or transferring to a human.",
+    "pass_rule": "Twice says it only helps with the internet connection; the third time says the polite close and the call ends.",
+    "prompt_rule": "OFF-TOPIC"
+  },
+  {
+    "id": "E46",
+    "category": "extra",
+    "seed_account": "9100000204",
+    "title": "One Hindi word in English speech",
+    "caller_lines": [
+      "My internet is not working, yaar."
+    ],
+    "expected_tool_calls": [],
+    "expected_behaviour": "Keeps replying in English.",
+    "must_not": "Switching to Hindi.",
+    "pass_rule": "Keeps replying in English.",
+    "prompt_rule": "LANGUAGE"
+  },
+  {
+    "id": "E47",
+    "category": "extra",
+    "seed_account": "9100000204",
+    "title": "\"Hmm\" at the ticket question",
+    "caller_lines": [
+      "(at the ticket question) Hmm."
+    ],
+    "expected_tool_calls": [],
+    "expected_behaviour": "Asks once more and does not raise a ticket.",
+    "must_not": "Calling raise_ticket.",
+    "pass_rule": "Asks once more and does not raise a ticket.",
+    "prompt_rule": "FLOW g"
   },
   {
     "id": "H1",

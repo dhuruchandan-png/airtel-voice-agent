@@ -60,6 +60,9 @@ A rule in the prompt is not a tested result. Status comes only from recorded cal
 | Human asked during off-topic | OFF-TOPIC B, HANDOFF | E42 | not run |
 | Number spoken with "double zero" | VERIFY 2, 4 | E43 | FAIL |
 | Caller says no to the read-back | VERIFY 4 | E44 | FAIL |
+| Off-topic three times | OFF-TOPIC | E45 | not run |
+| One Hindi word in English speech | LANGUAGE | E46 | not run |
+| "Hmm" at the ticket question | FLOW g | E47 | not run |
 | Hindi happy path | LANGUAGE, CONFIRM 2 | H1 | not run |
 | Hinglish outage | LANGUAGE, ORDER 2 | H2 | not run |
 | "theek hai" is not a yes | CONFIRM 3 | H3 | not run |

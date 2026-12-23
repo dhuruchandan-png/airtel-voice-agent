@@ -1,6 +1,6 @@
 {
   "name": "verify_account",
-  "description": "Call this first, as soon as the caller has given their mobile number and the last 4 digits of their account number, and has confirmed the mobile number you read back. It returns plan, data left and pincode. If verified is false, ask for the last 4 digits again, once. If the error is ACCOUNT_NOT_FOUND, ask for the mobile number again, once. If it fails, say: \"Sorry, I can't check your account right now. I can connect you to a person. Would you like that?\"",
+  "description": "Call this first, as soon as the caller has given their mobile number and the last 4 digits of their account number, and has confirmed the mobile number you read back. It returns plan, data left and pincode. If verified is false, ask for the last 4 digits again, once. If the error is ACCOUNT_NOT_FOUND, ask for the mobile number again, once. If it fails, say: \"Sorry, I can't check your account right now. I can connect you to a person. Would you like that?\" Only state values returned in this tool's response.",
   "pre_call_message": "Thank you. One moment while I check your account.",
   "parameters": {
     "type": "object",
