@@ -46,7 +46,7 @@ flowchart LR
 |---|---|---|
 | Voice | Bolna | Required by the case; runs STT, LLM, TTS, tools and call hang-up |
 | STT | English: Deepgram nova-3. Hindi and Hinglish: Sarvam saaras:v4 | saaras is built for code-mixed Indian speech; the earlier Hindi model lost digits |
-| LLM | OpenAI gpt-4.1-mini | The faster Gemma model turned spoken digits into wrong numbers on test calls |
+| LLM | OpenAI gpt-4.1-mini | Gemma was faster and cheaper but sent wrong digits to a tool on a test call |
 | TTS | ElevenLabs eleven_flash_v2_5, voice "Alka S", for both languages | One Indian female voice; the fastest model. Sarvam was tried and started speaking more slowly |
 | Languages | English (default), Hindi, Hinglish | Switches when the caller does |
 | Data | Mesa mock API | Required by the case |
@@ -159,7 +159,7 @@ Case, the prompt rule that handles it, its eval ID and the result of a real call
 <!-- coverage:end -->
 
 ## Latency and cost
-[one_pager/latency_cost.md](one_pager/latency_cost.md). Web calls on 2026-12-23, on earlier settings, cost 3.5 US cents a minute. With gpt-4.1-mini the cost is not yet measured.
+[one_pager/latency_cost.md](one_pager/latency_cost.md). Web calls on 2026-12-23, on earlier settings, cost 3.5 US cents a minute. The one call on gpt-4.1-mini billed 5.5 cents a minute.
 
 Human cost per call (**estimate**): about ₹100, from a vendor rate of ₹25–30 per productive minute × about 4 minutes per call (source: edesy, as used in the pitch deck; not independently checked).
 
@@ -180,7 +180,7 @@ If the agent costs more per call than the human figure, there is no saving.
 - The call-flow explorer is a scripted replay, not a recording. Its 401 response was captured on the outage endpoint.
 - Per-turn latency from `pull_calls.mjs` is an approximate sum; Call History is official.
 - `pull_calls.mjs` reads the last 7 days only. Web calls carry no caller number, so `seed_mobile` is empty.
-- Test calls on Gemma failed at the mobile number (P02, P04). The switch to gpt-4.1-mini and the new number rules are not yet tested on a call.
+- Test calls on Gemma failed at the mobile number (P02, P04). On gpt-4.1-mini the full path worked once, but the number was accepted only on the third try (E43). The latest number rule is not yet tested.
 - Bolna ends calls through an `end_call` tool. It fired on the two latest calls and not on an earlier one. After 30 seconds of silence Bolna ends the call anyway, after a fixed check-in line.
 - On pure silence the agent cannot repeat its last question: Bolna plays a fixed message.
 - The Hindi speech-to-text (Sarvam) may ignore the end-of-turn setting; Bolna's docs list it only for other providers.

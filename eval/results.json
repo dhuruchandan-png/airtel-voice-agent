@@ -182,12 +182,12 @@
   {
     "id": "E7",
     "status": "PASS",
-    "call_id": "ad91d63e-f450-4900-84bd-dc2a917a8d46",
+    "call_id": "6b0a1b99-478c-416a-acdd-5d5bfb4ff30b",
     "date": "2026-12-23",
     "channel": "web",
     "median_turn_ms": null,
     "worst_turn_ms": null,
-    "notes": "verify_account received all 10 digits of 9100000204. Old settings."
+    "notes": "verify_account received all 10 digits of 9100000204, on gpt-4.1-mini."
   },
   {
     "id": "E8",
@@ -202,12 +202,12 @@
   {
     "id": "E9",
     "status": "PASS",
-    "call_id": "5bd51642-521c-435c-8557-851564ea24fe",
+    "call_id": "6b0a1b99-478c-416a-acdd-5d5bfb4ff30b",
     "date": "2026-12-23",
     "channel": "web",
     "median_turn_ms": null,
     "worst_turn_ms": null,
-    "notes": "Caller said it was working again; closing line, no ticket, and the call ended by itself. Run on the previous voice settings and prompt."
+    "notes": "On gpt-4.1-mini: caller said it was working, no ticket, call ended by itself. Asha added a sentence before the closing line."
   },
   {
     "id": "E10",
@@ -542,12 +542,12 @@
   {
     "id": "E43",
     "status": "FAIL",
-    "call_id": "baed5ff5-fe34-4874-a6ce-b479144a6ad0",
+    "call_id": "6b0a1b99-478c-416a-acdd-5d5bfb4ff30b",
     "date": "2026-12-23",
     "channel": "web",
     "median_turn_ms": null,
     "worst_turn_ms": null,
-    "notes": "Counted the number wrong, then sent wrong digits. Run with the Gemma model, before the switch to gpt-4.1-mini."
+    "notes": "A number with triple zero was accepted only on the third try; Asha miscounted the digits. The tool then got the right number. Rule changed after this call."
   },
   {
     "id": "E44",

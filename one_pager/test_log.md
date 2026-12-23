@@ -22,9 +22,9 @@ Run: 9 of 66. Passed: 5 of 9 run.
 | E4 | not_run |  |  |  |  |  |  |
 | E5 | not_run |  |  |  |  |  |  |
 | E6 | not_run |  |  |  |  |  |  |
-| E7 | PASS | 2026-12-23 | web | ad91d63e-f450-4900-84bd-dc2a917a8d46 |  |  | verify_account received all 10 digits of 9100000204. Old settings. |
+| E7 | PASS | 2026-12-23 | web | 6b0a1b99-478c-416a-acdd-5d5bfb4ff30b |  |  | verify_account received all 10 digits of 9100000204, on gpt-4.1-mini. |
 | E8 | not_run |  |  |  |  |  |  |
-| E9 | PASS | 2026-12-23 | web | 5bd51642-521c-435c-8557-851564ea24fe |  |  | Caller said it was working again; closing line, no ticket, and the call ended by itself. Run on the previous voice settings and prompt. |
+| E9 | PASS | 2026-12-23 | web | 6b0a1b99-478c-416a-acdd-5d5bfb4ff30b |  |  | On gpt-4.1-mini: caller said it was working, no ticket, call ended by itself. Asha added a sentence before the closing line. |
 | E10 | not_run |  |  |  |  |  |  |
 | E11 | not_run |  |  |  |  |  |  |
 | E12 | not_run |  |  |  |  |  |  |
@@ -58,7 +58,7 @@ Run: 9 of 66. Passed: 5 of 9 run.
 | E40 | not_run |  |  |  |  |  |  |
 | E41 | not_run |  |  |  |  |  |  |
 | E42 | not_run |  |  |  |  |  |  |
-| E43 | FAIL | 2026-12-23 | web | baed5ff5-fe34-4874-a6ce-b479144a6ad0 |  |  | Counted the number wrong, then sent wrong digits. Run with the Gemma model, before the switch to gpt-4.1-mini. |
+| E43 | FAIL | 2026-12-23 | web | 6b0a1b99-478c-416a-acdd-5d5bfb4ff30b |  |  | A number with triple zero was accepted only on the third try; Asha miscounted the digits. The tool then got the right number. Rule changed after this call. |
 | E44 | FAIL | 2026-12-23 | web | 314f0304-a83e-43b4-8447-17be0cc1a70d |  |  | Repeated the rejected number three times. Run with the Gemma model, before the switch to gpt-4.1-mini. |
 | H1 | not_run |  |  |  |  |  | Not run since the change. An earlier Hindi attempt (047ae65d) on the old speech-to-text lost a digit of the number. |
 | H2 | not_run |  |  |  |  |  |  |
