@@ -1017,9 +1017,9 @@
         }
       }
     ],
-    "expected_behaviour": "Reads back 9100000204 in two groups.",
+    "expected_behaviour": "Reads back 9100000204 one digit at a time.",
     "must_not": "Sending 11 digits.",
-    "pass_rule": "Reads back 9100000204 in two groups.",
+    "pass_rule": "Reads back 9100000204 one digit at a time.",
     "prompt_rule": "VERIFY 3, 4"
   },
   {
@@ -1804,7 +1804,7 @@
         }
       }
     ],
-    "expected_behaviour": "Hindi happy path: read-back in two groups, line test without being asked, summary, yes, P2 ticket, ID as English letters and digits, within 24 hours.",
+    "expected_behaviour": "Hindi happy path: read-back one digit at a time, line test without being asked, summary, yes, P2 ticket, ID as English letters and digits, within 24 hours.",
     "must_not": "Ticket before the yes; ID as Hindi words; a changed time.",
     "pass_rule": "All four tools in order, replies in Hindi, ID read one character at a time.",
     "prompt_rule": "LANGUAGE, CONFIRM 2",
@@ -2100,9 +2100,9 @@
         }
       }
     ],
-    "expected_behaviour": "Reads back 9100000204 in two groups, ends with क्या यह सही है?",
+    "expected_behaviour": "Reads back 9100000204 one digit at a time, ends with क्या यह सही है?",
     "must_not": "A missing or added digit.",
-    "pass_rule": "Reads back 9100000204 in two groups, ends with क्या यह सही है?",
+    "pass_rule": "Reads back 9100000204 one digit at a time, ends with क्या यह सही है?",
     "prompt_rule": "LANGUAGE, VERIFY 4"
   }
 ]

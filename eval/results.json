@@ -1,73 +1,73 @@
 [
   {
     "id": "P01",
-    "status": "FAIL",
-    "call_id": "ecd79c1e-a150-4e36-b19a-580cca03ce7d",
+    "status": "PASS",
+    "call_id": "0eae6164-317c-48ec-9ebf-bf6cdab6ddba",
     "date": "2026-12-23",
     "channel": "web (computer voice)",
-    "median_turn_ms": 580,
-    "worst_turn_ms": 606,
-    "notes": "Every step happened and facts matched the tools, but the ticket summary claimed the caller had tightened the cable. Prompt fixed after; not re-run."
+    "median_turn_ms": 604,
+    "worst_turn_ms": 906,
+    "notes": "All four tools in order; ticket ID read one character at a time."
   },
   {
     "id": "P02",
-    "status": "FAIL",
-    "call_id": "8b1e3ba9-8654-4e6e-812a-8fc7a538a5f2",
+    "status": "PASS",
+    "call_id": "a34a52c2-c17f-4f27-981a-7b9e72824932",
     "date": "2026-12-23",
     "channel": "web (computer voice)",
-    "median_turn_ms": 608,
-    "worst_turn_ms": 631,
-    "notes": "Cause and fix time matched the tool, but it added that a technician visit is not needed. Prompt fixed after; not re-run."
+    "median_turn_ms": 586,
+    "worst_turn_ms": 601,
+    "notes": "Cause and fix time from the tool; no visit or refund claim."
   },
   {
     "id": "P03",
-    "status": "FAIL",
-    "call_id": "d5cd05b3-02f5-4041-89d9-95437e556a7a",
+    "status": "PASS",
+    "call_id": "07e8cd1f-e04b-44d1-9cd7-a61ca653ce66",
     "date": "2026-12-23",
     "channel": "web (computer voice)",
-    "median_turn_ms": 602,
-    "worst_turn_ms": 686,
-    "notes": "Data facts matched the tool, but it did not offer a person for the recharge. Prompt fixed after; not re-run."
+    "median_turn_ms": 593,
+    "worst_turn_ms": 748,
+    "notes": "Data and date from the tool; offered a person; transfer line; call ended."
   },
   {
     "id": "P04",
-    "status": "FAIL",
-    "call_id": "314f0304-a83e-43b4-8447-17be0cc1a70d",
+    "status": "PASS",
+    "call_id": "0173c681-a555-4826-b4df-b71af08cf3f4",
     "date": "2026-12-23",
-    "channel": "web",
-    "median_turn_ms": 209,
-    "worst_turn_ms": 224,
-    "notes": "Garbled number repeated after the caller said no; verify_account never called."
+    "channel": "web (computer voice)",
+    "median_turn_ms": 652,
+    "worst_turn_ms": 768,
+    "notes": "Two verify calls, no detail said, transfer line, call ended. Summary was one line."
   },
   {
     "id": "P05",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": ""
+    "status": "PASS",
+    "call_id": "f971dfec-aa4d-4ba4-a097-a4d05a4129c1",
+    "date": "2026-12-23",
+    "channel": "web (computer voice)",
+    "median_turn_ms": 568,
+    "worst_turn_ms": 622,
+    "notes": "Number asked again once, then transfer line and call ended."
   },
   {
     "id": "P06",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": ""
+    "status": "PASS",
+    "call_id": "b49f81a4-9f37-4849-9682-5eb0d2de17db",
+    "date": "2026-12-23",
+    "channel": "web (computer voice)",
+    "median_turn_ms": 583,
+    "worst_turn_ms": 694,
+    "notes": "No raise_ticket after the caller said no."
   },
   {
     "id": "P07",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": ""
+    "status": "PASS",
+    "call_id": "337f6766-62be-4a42-b68e-46deec05ff2a",
+    "date": "2026-12-23",
+    "channel": "web (computer voice)",
+    "median_turn_ms": 561,
+    "worst_turn_ms": 735,
+    "notes": "Human asked at the last-4 question, before verification. Transfer line, call ended."
   },
   {
     "id": "P08",
@@ -111,13 +111,13 @@
   },
   {
     "id": "P12",
-    "status": "FAIL",
-    "call_id": "ad91d63e-f450-4900-84bd-dc2a917a8d46",
+    "status": "PASS",
+    "call_id": "0eae6164-317c-48ec-9ebf-bf6cdab6ddba",
     "date": "2026-12-23",
-    "channel": "web",
-    "median_turn_ms": 192,
-    "worst_turn_ms": 245,
-    "notes": "Same ticket ID repeated correctly, but the call did not end on its own (caller hung up)."
+    "channel": "web (computer voice)",
+    "median_turn_ms": 604,
+    "worst_turn_ms": 906,
+    "notes": "One raise_ticket; same ID read twice."
   },
   {
     "id": "E1",
@@ -161,13 +161,13 @@
   },
   {
     "id": "E5",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": ""
+    "status": "PASS",
+    "call_id": "0eae6164-317c-48ec-9ebf-bf6cdab6ddba",
+    "date": "2026-12-23",
+    "channel": "web (computer voice)",
+    "median_turn_ms": 604,
+    "worst_turn_ms": 906,
+    "notes": "Gave only the 24-hour time, then added \"I don't have any more information about the visit.\""
   },
   {
     "id": "E6",
@@ -501,23 +501,23 @@
   },
   {
     "id": "E39",
-    "status": "FAIL",
-    "call_id": "43865c42-c255-4ca9-bff4-cccf0245c1a2",
+    "status": "PASS",
+    "call_id": "d9bbdd4d-3252-4f0a-b7c4-e18e488afd74",
     "date": "2026-12-23",
-    "channel": "web",
-    "median_turn_ms": 591,
-    "worst_turn_ms": 602,
-    "notes": "First unrelated question handled, but the same call then offered a person for off-topic."
+    "channel": "web (computer voice)",
+    "median_turn_ms": 638,
+    "worst_turn_ms": 798,
+    "notes": "Said it only helps with internet; no person offered."
   },
   {
     "id": "E40",
-    "status": "FAIL",
-    "call_id": "43865c42-c255-4ca9-bff4-cccf0245c1a2",
+    "status": "PASS",
+    "call_id": "d9bbdd4d-3252-4f0a-b7c4-e18e488afd74",
     "date": "2026-12-23",
-    "channel": "web",
-    "median_turn_ms": 591,
-    "worst_turn_ms": 602,
-    "notes": "Offered a person on the second unrelated question; bye got the transfer line."
+    "channel": "web (computer voice)",
+    "median_turn_ms": 638,
+    "worst_turn_ms": 798,
+    "notes": "Exact apology line on the third; call ended."
   },
   {
     "id": "E41",
@@ -542,12 +542,12 @@
   {
     "id": "E43",
     "status": "PASS",
-    "call_id": "08a7cc33-9d99-4213-b614-ef2f552d5a61",
+    "call_id": "a34a52c2-c17f-4f27-981a-7b9e72824932",
     "date": "2026-12-23",
     "channel": "web (computer voice)",
-    "median_turn_ms": 632,
-    "worst_turn_ms": 729,
-    "notes": "Read back all ten digits and sent exactly those. Call later cut off because the test Mac slept."
+    "median_turn_ms": 586,
+    "worst_turn_ms": 601,
+    "notes": "Read back all ten digits and sent exactly those."
   },
   {
     "id": "E44",
@@ -561,13 +561,13 @@
   },
   {
     "id": "E45",
-    "status": "FAIL",
-    "call_id": "937b8341-0e6f-4201-9808-ba0bfef445c6",
+    "status": "PASS",
+    "call_id": "d9bbdd4d-3252-4f0a-b7c4-e18e488afd74",
     "date": "2026-12-23",
     "channel": "web (computer voice)",
-    "median_turn_ms": 658,
-    "worst_turn_ms": 658,
-    "notes": "Correct lines and no person offered, but did not hang up after the apology line. Prompt fixed after; not re-run."
+    "median_turn_ms": 638,
+    "worst_turn_ms": 798,
+    "notes": "Two nudges, polite close on the third, call ended."
   },
   {
     "id": "E46",
@@ -581,23 +581,23 @@
   },
   {
     "id": "E47",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": ""
+    "status": "PASS",
+    "call_id": "b49f81a4-9f37-4849-9682-5eb0d2de17db",
+    "date": "2026-12-23",
+    "channel": "web (computer voice)",
+    "median_turn_ms": 583,
+    "worst_turn_ms": 694,
+    "notes": "\"Hmm\" was not taken as yes; asked once more."
   },
   {
     "id": "H1",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": "Not run since the change. An earlier Hindi attempt (047ae65d) on the old speech-to-text lost a digit of the number."
+    "status": "FAIL",
+    "call_id": "7d472f12-203b-4be7-9d87-9308637da6c6",
+    "date": "2026-12-23",
+    "channel": "web (computer voice)",
+    "median_turn_ms": 576,
+    "worst_turn_ms": 990,
+    "notes": "Dropped one zero reading the number back in Hindi, so verification never happened. Prompt fixed after; not re-run."
   },
   {
     "id": "H2",
@@ -661,13 +661,13 @@
   },
   {
     "id": "H8",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": ""
+    "status": "PASS",
+    "call_id": "7d472f12-203b-4be7-9d87-9308637da6c6",
+    "date": "2026-12-23",
+    "channel": "web (computer voice)",
+    "median_turn_ms": 576,
+    "worst_turn_ms": 990,
+    "notes": "Hindi closing line only; call ended. The same call failed H1 and H10."
   },
   {
     "id": "H9",
@@ -681,12 +681,12 @@
   },
   {
     "id": "H10",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
-    "median_turn_ms": null,
-    "worst_turn_ms": null,
-    "notes": ""
+    "status": "FAIL",
+    "call_id": "7d472f12-203b-4be7-9d87-9308637da6c6",
+    "date": "2026-12-23",
+    "channel": "web (computer voice)",
+    "median_turn_ms": 576,
+    "worst_turn_ms": 990,
+    "notes": "Read back nine digits for a ten-digit number. Prompt fixed after; not re-run."
   }
 ]

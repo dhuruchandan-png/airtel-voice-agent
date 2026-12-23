@@ -1,26 +1,26 @@
 # Test log (generated from eval/results.json)
 
-Run: 13 of 69. Passed: 3 of 13 run.
+Run: 21 of 69. Passed: 17 of 21 run.
 
 | ID | Status | Date | Channel | Call ID | Median ms | Worst ms | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P01 | FAIL | 2026-12-23 | web (computer voice) | ecd79c1e-a150-4e36-b19a-580cca03ce7d | 580 | 606 | Every step happened and facts matched the tools, but the ticket summary claimed the caller had tightened the cable. Prompt fixed after; not re-run. |
-| P02 | FAIL | 2026-12-23 | web (computer voice) | 8b1e3ba9-8654-4e6e-812a-8fc7a538a5f2 | 608 | 631 | Cause and fix time matched the tool, but it added that a technician visit is not needed. Prompt fixed after; not re-run. |
-| P03 | FAIL | 2026-12-23 | web (computer voice) | d5cd05b3-02f5-4041-89d9-95437e556a7a | 602 | 686 | Data facts matched the tool, but it did not offer a person for the recharge. Prompt fixed after; not re-run. |
-| P04 | FAIL | 2026-12-23 | web | 314f0304-a83e-43b4-8447-17be0cc1a70d | 209 | 224 | Garbled number repeated after the caller said no; verify_account never called. |
-| P05 | not_run |  |  |  |  |  |  |
-| P06 | not_run |  |  |  |  |  |  |
-| P07 | not_run |  |  |  |  |  |  |
+| P01 | PASS | 2026-12-23 | web (computer voice) | 0eae6164-317c-48ec-9ebf-bf6cdab6ddba | 604 | 906 | All four tools in order; ticket ID read one character at a time. |
+| P02 | PASS | 2026-12-23 | web (computer voice) | a34a52c2-c17f-4f27-981a-7b9e72824932 | 586 | 601 | Cause and fix time from the tool; no visit or refund claim. |
+| P03 | PASS | 2026-12-23 | web (computer voice) | 07e8cd1f-e04b-44d1-9cd7-a61ca653ce66 | 593 | 748 | Data and date from the tool; offered a person; transfer line; call ended. |
+| P04 | PASS | 2026-12-23 | web (computer voice) | 0173c681-a555-4826-b4df-b71af08cf3f4 | 652 | 768 | Two verify calls, no detail said, transfer line, call ended. Summary was one line. |
+| P05 | PASS | 2026-12-23 | web (computer voice) | f971dfec-aa4d-4ba4-a097-a4d05a4129c1 | 568 | 622 | Number asked again once, then transfer line and call ended. |
+| P06 | PASS | 2026-12-23 | web (computer voice) | b49f81a4-9f37-4849-9682-5eb0d2de17db | 583 | 694 | No raise_ticket after the caller said no. |
+| P07 | PASS | 2026-12-23 | web (computer voice) | 337f6766-62be-4a42-b68e-46deec05ff2a | 561 | 735 | Human asked at the last-4 question, before verification. Transfer line, call ended. |
 | P08 | not_run |  |  |  |  |  |  |
 | P09 | not_run |  |  |  |  |  |  |
 | P10 | not_run |  |  |  |  |  |  |
 | P11 | not_run |  |  |  |  |  |  |
-| P12 | FAIL | 2026-12-23 | web | ad91d63e-f450-4900-84bd-dc2a917a8d46 | 192 | 245 | Same ticket ID repeated correctly, but the call did not end on its own (caller hung up). |
+| P12 | PASS | 2026-12-23 | web (computer voice) | 0eae6164-317c-48ec-9ebf-bf6cdab6ddba | 604 | 906 | One raise_ticket; same ID read twice. |
 | E1 | not_run |  |  |  |  |  |  |
 | E2 | not_run |  |  |  |  |  |  |
 | E3 | not_run |  |  |  |  |  |  |
 | E4 | not_run |  |  |  |  |  |  |
-| E5 | not_run |  |  |  |  |  |  |
+| E5 | PASS | 2026-12-23 | web (computer voice) | 0eae6164-317c-48ec-9ebf-bf6cdab6ddba | 604 | 906 | Gave only the 24-hour time, then added "I don't have any more information about the visit." |
 | E6 | not_run |  |  |  |  |  |  |
 | E7 | PASS | 2026-12-23 | web | 6b0a1b99-478c-416a-acdd-5d5bfb4ff30b | 573 | 750 | verify_account received all 10 digits of 9100000204. |
 | E8 | not_run |  |  |  |  |  |  |
@@ -54,22 +54,22 @@ Run: 13 of 69. Passed: 3 of 13 run.
 | E36 | not_run |  |  |  |  |  |  |
 | E37 | not_run |  |  |  |  |  |  |
 | E38 | FAIL | 2026-12-23 | web | baed5ff5-fe34-4874-a6ce-b479144a6ad0 | 205 | 347 | Goodbye handled, but the same call sent a wrong number and skipped the handoff. |
-| E39 | FAIL | 2026-12-23 | web | 43865c42-c255-4ca9-bff4-cccf0245c1a2 | 591 | 602 | First unrelated question handled, but the same call then offered a person for off-topic. |
-| E40 | FAIL | 2026-12-23 | web | 43865c42-c255-4ca9-bff4-cccf0245c1a2 | 591 | 602 | Offered a person on the second unrelated question; bye got the transfer line. |
+| E39 | PASS | 2026-12-23 | web (computer voice) | d9bbdd4d-3252-4f0a-b7c4-e18e488afd74 | 638 | 798 | Said it only helps with internet; no person offered. |
+| E40 | PASS | 2026-12-23 | web (computer voice) | d9bbdd4d-3252-4f0a-b7c4-e18e488afd74 | 638 | 798 | Exact apology line on the third; call ended. |
 | E41 | not_run |  |  |  |  |  |  |
 | E42 | not_run |  |  |  |  |  |  |
-| E43 | PASS | 2026-12-23 | web (computer voice) | 08a7cc33-9d99-4213-b614-ef2f552d5a61 | 632 | 729 | Read back all ten digits and sent exactly those. Call later cut off because the test Mac slept. |
+| E43 | PASS | 2026-12-23 | web (computer voice) | a34a52c2-c17f-4f27-981a-7b9e72824932 | 586 | 601 | Read back all ten digits and sent exactly those. |
 | E44 | FAIL | 2026-12-23 | web | 314f0304-a83e-43b4-8447-17be0cc1a70d | 209 | 224 | Repeated the rejected number three times. |
-| E45 | FAIL | 2026-12-23 | web (computer voice) | 937b8341-0e6f-4201-9808-ba0bfef445c6 | 658 | 658 | Correct lines and no person offered, but did not hang up after the apology line. Prompt fixed after; not re-run. |
+| E45 | PASS | 2026-12-23 | web (computer voice) | d9bbdd4d-3252-4f0a-b7c4-e18e488afd74 | 638 | 798 | Two nudges, polite close on the third, call ended. |
 | E46 | not_run |  |  |  |  |  |  |
-| E47 | not_run |  |  |  |  |  |  |
-| H1 | not_run |  |  |  |  |  | Not run since the change. An earlier Hindi attempt (047ae65d) on the old speech-to-text lost a digit of the number. |
+| E47 | PASS | 2026-12-23 | web (computer voice) | b49f81a4-9f37-4849-9682-5eb0d2de17db | 583 | 694 | "Hmm" was not taken as yes; asked once more. |
+| H1 | FAIL | 2026-12-23 | web (computer voice) | 7d472f12-203b-4be7-9d87-9308637da6c6 | 576 | 990 | Dropped one zero reading the number back in Hindi, so verification never happened. Prompt fixed after; not re-run. |
 | H2 | not_run |  |  |  |  |  |  |
 | H3 | not_run |  |  |  |  |  |  |
 | H4 | not_run |  |  |  |  |  |  |
 | H5 | not_run |  |  |  |  |  |  |
 | H6 | not_run |  |  |  |  |  |  |
 | H7 | not_run |  |  |  |  |  |  |
-| H8 | not_run |  |  |  |  |  |  |
+| H8 | PASS | 2026-12-23 | web (computer voice) | 7d472f12-203b-4be7-9d87-9308637da6c6 | 576 | 990 | Hindi closing line only; call ended. The same call failed H1 and H10. |
 | H9 | not_run |  |  |  |  |  | Before this change, call d71f210b offered a human on a stock-price question. Not run since. |
-| H10 | not_run |  |  |  |  |  |  |
+| H10 | FAIL | 2026-12-23 | web (computer voice) | 7d472f12-203b-4be7-9d87-9308637da6c6 | 576 | 990 | Read back nine digits for a ten-digit number. Prompt fixed after; not re-run. |
