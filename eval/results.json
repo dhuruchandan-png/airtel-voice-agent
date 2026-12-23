@@ -201,6 +201,16 @@
   },
   {
     "id": "E9",
+    "status": "PASS",
+    "call_id": "5bd51642-521c-435c-8557-851564ea24fe",
+    "date": "2026-12-23",
+    "channel": "web",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": "Caller said it was working again; closing line, no ticket, and the call ended by itself. Run on the previous voice settings and prompt."
+  },
+  {
+    "id": "E10",
     "status": "not_run",
     "call_id": "",
     "date": "",
@@ -210,7 +220,317 @@
     "notes": ""
   },
   {
-    "id": "E10",
+    "id": "E11",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E12",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E13",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E14",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E15",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E16",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E17",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E18",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E19",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E20",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E21",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E22",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E23",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E24",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E25",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E26",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E27",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E28",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E29",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E30",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E31",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E32",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E33",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E34",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E35",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E36",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E37",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E38",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E39",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E40",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E41",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "E42",
     "status": "not_run",
     "call_id": "",
     "date": "",
@@ -271,6 +591,46 @@
   },
   {
     "id": "H6",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "H7",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "H8",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "H9",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": "Before this change, call d71f210b offered a human on a stock-price question. Not run since."
+  },
+  {
+    "id": "H10",
     "status": "not_run",
     "call_id": "",
     "date": "",

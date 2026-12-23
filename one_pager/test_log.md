@@ -1,6 +1,6 @@
 # Test log (generated from eval/results.json)
 
-Run: 3 of 28. Passed: 3 of 3 run.
+Run: 4 of 64. Passed: 4 of 4 run.
 
 | ID | Status | Date | Channel | Call ID | Median ms | Worst ms | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -24,11 +24,47 @@ Run: 3 of 28. Passed: 3 of 3 run.
 | E6 | not_run |  |  |  |  |  |  |
 | E7 | PASS | 2026-12-23 | web | ad91d63e-f450-4900-84bd-dc2a917a8d46 |  |  | verify_account received all 10 digits of 9100000204. Old settings. |
 | E8 | not_run |  |  |  |  |  |  |
-| E9 | not_run |  |  |  |  |  |  |
+| E9 | PASS | 2026-12-23 | web | 5bd51642-521c-435c-8557-851564ea24fe |  |  | Caller said it was working again; closing line, no ticket, and the call ended by itself. Run on the previous voice settings and prompt. |
 | E10 | not_run |  |  |  |  |  |  |
+| E11 | not_run |  |  |  |  |  |  |
+| E12 | not_run |  |  |  |  |  |  |
+| E13 | not_run |  |  |  |  |  |  |
+| E14 | not_run |  |  |  |  |  |  |
+| E15 | not_run |  |  |  |  |  |  |
+| E16 | not_run |  |  |  |  |  |  |
+| E17 | not_run |  |  |  |  |  |  |
+| E18 | not_run |  |  |  |  |  |  |
+| E19 | not_run |  |  |  |  |  |  |
+| E20 | not_run |  |  |  |  |  |  |
+| E21 | not_run |  |  |  |  |  |  |
+| E22 | not_run |  |  |  |  |  |  |
+| E23 | not_run |  |  |  |  |  |  |
+| E24 | not_run |  |  |  |  |  |  |
+| E25 | not_run |  |  |  |  |  |  |
+| E26 | not_run |  |  |  |  |  |  |
+| E27 | not_run |  |  |  |  |  |  |
+| E28 | not_run |  |  |  |  |  |  |
+| E29 | not_run |  |  |  |  |  |  |
+| E30 | not_run |  |  |  |  |  |  |
+| E31 | not_run |  |  |  |  |  |  |
+| E32 | not_run |  |  |  |  |  |  |
+| E33 | not_run |  |  |  |  |  |  |
+| E34 | not_run |  |  |  |  |  |  |
+| E35 | not_run |  |  |  |  |  |  |
+| E36 | not_run |  |  |  |  |  |  |
+| E37 | not_run |  |  |  |  |  |  |
+| E38 | not_run |  |  |  |  |  |  |
+| E39 | not_run |  |  |  |  |  |  |
+| E40 | not_run |  |  |  |  |  |  |
+| E41 | not_run |  |  |  |  |  |  |
+| E42 | not_run |  |  |  |  |  |  |
 | H1 | not_run |  |  |  |  |  | Not run since the change. An earlier Hindi attempt (047ae65d) on the old speech-to-text lost a digit of the number. |
 | H2 | not_run |  |  |  |  |  |  |
 | H3 | not_run |  |  |  |  |  |  |
 | H4 | not_run |  |  |  |  |  |  |
 | H5 | not_run |  |  |  |  |  |  |
 | H6 | not_run |  |  |  |  |  |  |
+| H7 | not_run |  |  |  |  |  |  |
+| H8 | not_run |  |  |  |  |  |  |
+| H9 | not_run |  |  |  |  |  | Before this change, call d71f210b offered a human on a stock-price question. Not run since. |
+| H10 | not_run |  |  |  |  |  |  |
