@@ -7,7 +7,7 @@ An inbound caller's home internet or mobile data has stopped. The agent, Asha, v
 
 ## Live links
 - Console: https://dhuruchandan-png.github.io/airtel-voice-agent/
-- Web call: not set yet
+- Web call: the "Call the agent" card at the top of https://dhuruchandan-png.github.io/airtel-voice-agent/
 - Test phone number: not set yet
 - One-pager: [one_pager/](one_pager/)
 - Bolna agent ID: `0baed40f-9b1b-404e-9a95-b96e6d6aff41`
