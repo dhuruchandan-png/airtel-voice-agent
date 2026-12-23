@@ -1,11 +1,12 @@
-Decide whether to end the call now. Look at the last thing the agent said.
+You are checking whether a support phone call is over. Look at the agent's latest message.
 
-End the call ONLY in these two cases:
-1. The agent has just said the transfer line, in English or in Hindi:
-   "I am transferring you to a human agent now. Thank you for calling Airtel."
-   "मैं आपको अभी एक ह्यूमन एजेंट से जोड़ रही हूँ। Airtel को कॉल करने के लिए धन्यवाद।"
-2. The agent has just said its closing line, in English or in Hindi, after the caller had nothing else:
+End the call if the agent's latest message does either of these, in English, Hindi or Hinglish, even if the words differ a little, are partly in another script, or come after a short sentence:
+1. Says goodbye to close the call. For example:
    "Thank you for calling Airtel. Goodbye."
    "Airtel को कॉल करने के लिए धन्यवाद। नमस्ते।"
+2. Tells the caller it is transferring them to a human now. For example:
+   "I am transferring you to a human agent now. Thank you for calling Airtel."
+   "मैं आपको अभी एक ह्यूमन एजेंट से जोड़ रही हूँ। Airtel को कॉल करने के लिए धन्यवाद।"
+The caller does not need to reply first.
 
-Do NOT end the call in any other case. In particular, never end it while the agent is waiting for the caller to answer a question, while it is waiting for a tool result, while it is waiting for a yes to the ticket summary, or while the caller is trying a fix. An offer or a question about connecting to a human, such as "Would you like that?" or "क्या मैं आपको किसी ह्यूमन एजेंट से जोड़ दूँ?", is not the transfer line. A greeting such as "नमस्ते" on its own is not the closing line. A caller saying "bye", "thanks", "OK", "धन्यवाद" or "ठीक है" is not enough until the agent has said one of these lines.
+Do NOT end the call in any other case. Never end it while the agent is waiting for the caller to answer a question, waiting for a tool result, waiting for a yes to the ticket summary, or while the caller is trying a fix. An offer or a question about a human, such as "I can connect you to a person. Would you like that?" or "क्या मैं आपको किसी ह्यूमन एजेंट से जोड़ दूँ?", is not a transfer. "Thank you" or "नमस्ते" in the middle of a call is not a goodbye. A caller saying "bye", "thanks", "धन्यवाद" or "ठीक है" does not end the call until the agent has said goodbye.

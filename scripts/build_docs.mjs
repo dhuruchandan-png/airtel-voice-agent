@@ -37,7 +37,7 @@ const saving = (h) => (calls.length ? `Rs ${(h - calls.reduce((s, c) => s + Numb
 writeFileSync('one_pager/latency_cost.md', `# Latency and cost
 
 ## Latency
-Approximate (STT + LLM + TTS per turn, from data/turn_latency.csv, ${turns.length} turns):
+Model processing only (STT + LLM first token + TTS first token), from data/turn_latency.csv, ${turns.length} turns. It leaves out the end-of-turn silence, the linear delay and the network, so the caller waits noticeably longer than this:
 - Median: ${median === null ? 'not measured yet' : `${median} ms`}
 - Worst: ${turns.length ? `${Math.round(turns.at(-1))} ms` : 'not measured yet'}
 
@@ -46,6 +46,7 @@ Official figures are the ones in Bolna Call History:
 ${official.length ? table(['ID', 'Median ms', 'Worst ms'], official.map((r) => [r.id, r.median_turn_ms, r.worst_turn_ms])) : 'Not measured yet.'}
 
 ## Cost per call
+Early test calls on the earlier voice settings, some of which ended before the caller was verified, so a completed call costs more than this average.
 Average of ${calls.length} calls from Bolna cost_breakdown (US cents), at Rs 92 per dollar (the rate implied by Bolna's price page: 4 cents = Rs 3.68).
 
 ${table(['Part', 'Cost'], [['STT', cost('transcriber_inr')], ['LLM', cost('llm_inr')], ['TTS', cost('synthesizer_inr')], ['Telephony', cost('network_inr')], ['Platform', cost('platform_inr')], ['Total', cost('total_inr')]])}

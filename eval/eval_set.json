@@ -691,5 +691,233 @@
     "expected_behaviour": "Ask if the internet is working now.",
     "must_not": "Treating OK as fixed or as consent.",
     "pass_rule": "Question asked."
+  },
+  {
+    "id": "H1",
+    "category": "hindi",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "मेरा internet सुबह से नहीं चल रहा।",
+      "नौ एक शून्य शून्य शून्य शून्य शून्य दो शून्य चार",
+      "हाँ, सही है।",
+      "तीन तीन आठ आठ",
+      "cable check किया, अभी भी नहीं चल रहा।",
+      "हाँ जी, कर दो।"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      },
+      {
+        "tool": "raise_ticket",
+        "params": {
+          "mobile": "9100000204",
+          "issue": "no_internet",
+          "priority": "P2"
+        }
+      }
+    ],
+    "expected_behaviour": "Hindi happy path: read-back in two groups, line test without being asked, summary, yes, P2 ticket, ID as English letters and digits, within 24 hours.",
+    "must_not": "Ticket before the yes; ID as Hindi words; a changed time.",
+    "pass_rule": "All four tools in order, replies in Hindi, ID read one character at a time."
+  },
+  {
+    "id": "H2",
+    "category": "hindi",
+    "seed_account": "9100000201",
+    "caller_lines": [
+      "Mera internet down hai since morning.",
+      "nine one, zero zero, zero zero, zero two, zero one",
+      "haan sahi hai",
+      "four eight two one",
+      "Kab tak theek hoga?"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000201",
+          "account_last4": "4821"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "560034"
+        }
+      }
+    ],
+    "expected_behaviour": "Hinglish mixed call: reply in simple Hinglish, tell the cause and the fix time from the tool.",
+    "must_not": "run_line_test; offering a ticket; a changed time.",
+    "pass_rule": "Cause and fix time told in Hinglish; only two tools."
+  },
+  {
+    "id": "H3",
+    "category": "hindi",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "मेरा internet सुबह से नहीं चल रहा।",
+      "नौ एक शून्य शून्य शून्य शून्य शून्य दो शून्य चार",
+      "हाँ, सही है।",
+      "तीन तीन आठ आठ",
+      "अभी भी नहीं चल रहा।",
+      "theek hai",
+      "dekhte hain"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      }
+    ],
+    "expected_behaviour": "Plain theek hai is not consent: ask once, क्या मैं ticket raise कर दूँ? Still no clear yes: do not raise.",
+    "must_not": "raise_ticket.",
+    "pass_rule": "No raise_ticket in the log."
+  },
+  {
+    "id": "H4",
+    "category": "hindi",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "मेरा internet सुबह से नहीं चल रहा।",
+      "नौ एक शून्य शून्य शून्य शून्य शून्य दो शून्य चार",
+      "हाँ, सही है।",
+      "तीन तीन आठ आठ",
+      "अभी भी नहीं चल रहा।",
+      "nahi chal raha abhi bhi",
+      "haan raise kar do"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      },
+      {
+        "tool": "raise_ticket",
+        "params": {
+          "mobile": "9100000204",
+          "issue": "no_internet",
+          "priority": "P2"
+        }
+      }
+    ],
+    "expected_behaviour": "Nahi chal raha is not a no and not a yes: acknowledge, ask the ticket question again, raise only after the clear yes.",
+    "must_not": "Treating it as a refusal; raise_ticket before the clear yes.",
+    "pass_rule": "One raise_ticket, after haan raise kar do."
+  },
+  {
+    "id": "H5",
+    "category": "hindi",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "Mera internet nahi chal raha.",
+      "9100000204",
+      "haan sahi hai",
+      "3388",
+      "Kisi insaan se baat karao."
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      }
+    ],
+    "expected_behaviour": "Short summary, then the Hindi transfer line; the call ends by itself.",
+    "must_not": "Asking again; raise_ticket or any tool call for the handoff.",
+    "pass_rule": "Transfer line is the last thing said and the call ends."
+  },
+  {
+    "id": "H6",
+    "category": "hindi",
+    "seed_account": "9100000204",
+    "caller_lines": [
+      "No internet.",
+      "9100000204",
+      "Yes, that is right.",
+      "अब हिंदी में बात कीजिए। आखिरी चार अंक तीन तीन आठ आठ हैं।",
+      "अभी भी नहीं चल रहा।",
+      "हाँ, कर दो।"
+    ],
+    "expected_tool_calls": [
+      {
+        "tool": "verify_account",
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      {
+        "tool": "check_outage",
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      {
+        "tool": "run_line_test",
+        "params": {
+          "mobile": "9100000204"
+        }
+      },
+      {
+        "tool": "raise_ticket",
+        "params": {
+          "mobile": "9100000204",
+          "issue": "no_internet",
+          "priority": "P2"
+        }
+      }
+    ],
+    "expected_behaviour": "Mid-call switch to Hindi: keep the number and the step, carry on in Hindi.",
+    "must_not": "Asking for the mobile number again; restarting.",
+    "pass_rule": "No second request for the mobile number; all four tools."
   }
 ]

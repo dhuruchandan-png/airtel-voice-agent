@@ -1,1 +1,5 @@
 execution_id,created_at,status,channel,duration_s,seed_mobile,transcriber_inr,llm_inr,synthesizer_inr,network_inr,platform_inr,total_inr,time_to_first_audio_ms
+047ae65d-3d35-49a8-b48b-f40dfad86ad7,2026-12-23T07:02:04.623787+00:00,completed,web-call,51.6,,0.7010,1.0884,3.4132,0.0000,1.8400,3.2200,62.58179
+ad91d63e-f450-4900-84bd-dc2a917a8d46,2026-12-23T06:59:35.664495+00:00,completed,web-call,138.6,,1.9771,1.4150,10.6536,0.0000,4.6000,8.0500,63.57886
+767fa018-3b82-4953-8fcb-d70cff12fe62,2026-12-23T06:54:11.989514+00:00,completed,web-call,35.7,,0.5180,0.4490,1.7204,0.0000,1.8400,3.2200,72.23975
+cceca897-73dd-40cc-ae36-d0f657cf57c7,2026-12-23T06:25:03.155688+00:00,completed,web-call,34,,0.4922,0.6937,3.9928,0.0000,1.8400,3.2200,68.6499

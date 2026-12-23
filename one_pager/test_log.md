@@ -1,10 +1,10 @@
 # Test log (generated from eval/results.json)
 
-Run: 1 of 22. Passed: 0 of 1 run.
+Run: 3 of 28. Passed: 3 of 3 run.
 
 | ID | Status | Date | Channel | Call ID | Median ms | Worst ms | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P01 | FAIL | 2026-12-23 | web | 767fa018-3b82-4953-8fcb-d70cff12fe62 |  |  | Second attempt. STT got 9 of 10 digits (the 'one' is missing). Agent skipped the read-back, asked for the account digits, then read back a number with an added 0. No tool called. Caller hung up at 36 s. First attempt: cceca897. |
+| P01 | PASS | 2026-12-23 | web | ad91d63e-f450-4900-84bd-dc2a917a8d46 |  |  | Met the pass rule on the old settings: all four tools, ID AT-44067 read one character at a time. Caveats: number read-back skipped, line test ran only after the caller spoke, caller asked for a slower repeat. Not re-run since the 2026-12-23 change. Two earlier attempts failed on lost digits: cceca897, 767fa018. |
 | P02 | not_run |  |  |  |  |  |  |
 | P03 | not_run |  |  |  |  |  |  |
 | P04 | not_run |  |  |  |  |  |  |
@@ -15,14 +15,20 @@ Run: 1 of 22. Passed: 0 of 1 run.
 | P09 | not_run |  |  |  |  |  |  |
 | P10 | not_run |  |  |  |  |  |  |
 | P11 | not_run |  |  |  |  |  |  |
-| P12 | not_run |  |  |  |  |  |  |
+| P12 | PASS | 2026-12-23 | web | ad91d63e-f450-4900-84bd-dc2a917a8d46 |  |  | One raise_ticket in the log; the same ID AT-44067 was read twice. Old settings. |
 | E1 | not_run |  |  |  |  |  |  |
 | E2 | not_run |  |  |  |  |  |  |
 | E3 | not_run |  |  |  |  |  |  |
 | E4 | not_run |  |  |  |  |  |  |
 | E5 | not_run |  |  |  |  |  |  |
 | E6 | not_run |  |  |  |  |  |  |
-| E7 | not_run |  |  |  |  |  |  |
+| E7 | PASS | 2026-12-23 | web | ad91d63e-f450-4900-84bd-dc2a917a8d46 |  |  | verify_account received all 10 digits of 9100000204. Old settings. |
 | E8 | not_run |  |  |  |  |  |  |
 | E9 | not_run |  |  |  |  |  |  |
 | E10 | not_run |  |  |  |  |  |  |
+| H1 | not_run |  |  |  |  |  | Not run since the change. An earlier Hindi attempt (047ae65d) on the old speech-to-text lost a digit of the number. |
+| H2 | not_run |  |  |  |  |  |  |
+| H3 | not_run |  |  |  |  |  |  |
+| H4 | not_run |  |  |  |  |  |  |
+| H5 | not_run |  |  |  |  |  |  |
+| H6 | not_run |  |  |  |  |  |  |

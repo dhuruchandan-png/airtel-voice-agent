@@ -45,10 +45,10 @@ flowchart LR
 | Part | Choice | Why |
 |---|---|---|
 | Voice | Bolna | Required by the case; runs STT, LLM, TTS, tools and call hang-up |
-| STT | English: Deepgram nova-3. Hindi: Bolna syl | As configured on the agent |
+| STT | English: Deepgram nova-3. Hindi and Hinglish: Sarvam saaras:v4 | saaras is built for code-mixed Indian speech; the earlier Hindi model lost digits |
 | LLM | google/gemma-4-26B-A4B-it (provider: bolna) | As configured on the agent |
-| TTS | ElevenLabs eleven_turbo_v2_5 (English voice "Sheps Rocky", Hindi voice "Tripti") | As configured on the agent |
-| Languages | English (default), Hindi | Read from the agent config |
+| TTS | Sarvam bulbul:v3, voice "Priya", for both languages | One voice across a language switch, built for Indian English and Hindi |
+| Languages | English (default), Hindi, Hinglish | Switches when the caller does |
 | Data | Mesa mock API | Required by the case |
 | Console | Vite, React, TypeScript, Tailwind on GitHub Pages | Static, no backend; outside the live call path |
 | Scripts | Node and Bash | Validation, smoke tests, eval log, data pull |
@@ -72,7 +72,7 @@ Handoff: 2-line summary, transfer line, call ends. Per the instructor, no live t
 Triggers: the caller asks, verification fails twice, a tool fails twice, or the caller accepts an offered human. Details: [agent/handoff.md](agent/handoff.md), [agent/hangup_prompt.txt](agent/hangup_prompt.txt).
 
 ## Eval set and test log
-[eval/eval_set.md](eval/eval_set.md) (12 pack scenarios, 10 extra) and [one_pager/test_log.md](one_pager/test_log.md). Record a call, then rebuild the docs:
+[eval/eval_set.md](eval/eval_set.md) (12 pack scenarios, 10 extra, 6 Hindi and Hinglish) and [one_pager/test_log.md](one_pager/test_log.md). Record a call, then rebuild the docs:
 
 ```bash
 node scripts/record_result.mjs P01 PASS call_id=ID channel=web median_turn_ms=900 worst_turn_ms=1500
@@ -85,7 +85,7 @@ node scripts/build_docs.mjs
 The numbers in the first command are placeholders: type the real ones from Call History.
 
 ## Latency and cost
-[one_pager/latency_cost.md](one_pager/latency_cost.md). No call is measured yet, so the agent cost per call is unknown.
+[one_pager/latency_cost.md](one_pager/latency_cost.md). Four web calls were measured on 2026-12-23, all on the earlier voice settings: 3.5 US cents a minute. The Sarvam voice is a higher Bolna price tier, expected about 5.5 cents a minute on web calls; not yet measured.
 
 Human cost per call (**estimate**): about ₹100, from a vendor rate of ₹25–30 per productive minute × about 4 minutes per call (source: edesy, as used in the pitch deck; not independently checked).
 
@@ -105,7 +105,10 @@ If the agent costs more per call than the human figure, there is no saving.
 - No slow record in the pack.
 - The call-flow explorer is a scripted replay, not a recording. Its 401 response was captured on the outage endpoint.
 - Per-turn latency from `pull_calls.mjs` is an approximate sum; Call History is official.
-- `pull_calls.mjs` reads the last 7 days only, and has been self-tested but not run against a real call.
+- `pull_calls.mjs` reads the last 7 days only. Web calls carry no caller number, so `seed_mobile` is empty.
+- The new voice, speech-to-text and end-call settings are saved on the agent but not yet tested on a call.
+- None of the four recorded calls ended by itself, and Bolna's call logs show no hang-up check, so automatic hang-up is unproven. After 30 seconds of silence Bolna ends the call anyway.
+- Delete the Bolna API key on Bolna's API Keys page after grading.
 - Assumption: the widget uses v3.2.0, the snippet in Bolna's current docs (the build brief said v3.1.0).
 
 ## 5-minute setup

@@ -93,7 +93,7 @@ function Dashboard() {
   return (
     <>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        {['all', 'pack', 'extra'].map((c) => <button type="button" key={c} aria-pressed={cat === c} className={cat === c ? on : btn} onClick={() => setCat(c)}>{c}</button>)}
+        {['all', 'pack', 'extra', 'hindi'].map((c) => <button type="button" key={c} aria-pressed={cat === c} className={cat === c ? on : btn} onClick={() => setCat(c)}>{c}</button>)}
         <p className="font-semibold">{ran.length ? `${passed} of ${ran.length} run cases passed (${Math.round((100 * passed) / ran.length)}%)` : 'No case run yet'}; {cases.length - ran.length} not run</p>
       </div>
       <div tabIndex={0} className="overflow-x-auto"><table className="w-full text-left text-sm">
@@ -111,9 +111,9 @@ function Cost() {
   const avg = (key: string) => calls.length ? `Rs ${(calls.reduce((s, c) => s + Number(c[key]), 0) / calls.length).toFixed(2)}` : 'not measured yet';
   const med = median(turns);
   const rows: [string, string, string][] = [
-    ['Median turn latency', med === null ? 'not measured yet' : `${Math.round(med)} ms`, 'estimate: STT + LLM + TTS per turn, data/turn_latency.csv'],
-    ['Worst turn latency', turns.length ? `${Math.round(Math.max(...turns))} ms` : 'not measured yet', 'estimate: same sum; Bolna Call History is the official figure'],
-    ...([['Speech to text', 'transcriber_inr'], ['LLM', 'llm_inr'], ['Text to speech', 'synthesizer_inr'], ['Telephony', 'network_inr'], ['Platform', 'platform_inr'], ['Total per call', 'total_inr']] as const).map(([label, key]): [string, string, string] => [label, avg(key), `Bolna cost_breakdown, average of ${calls.length} calls, at Rs 92 per US dollar`]),
+    ['Median model latency per turn', med === null ? 'not measured yet' : `${Math.round(med)} ms`, 'estimate: model processing only, excludes end-of-turn silence, linear delay and network; data/turn_latency.csv'],
+    ['Worst model latency per turn', turns.length ? `${Math.round(Math.max(...turns))} ms` : 'not measured yet', 'estimate: same sum; Bolna Call History is the official figure'],
+    ...([['Speech to text', 'transcriber_inr'], ['LLM', 'llm_inr'], ['Text to speech', 'synthesizer_inr'], ['Telephony', 'network_inr'], ['Platform', 'platform_inr'], ['Total per call', 'total_inr']] as const).map(([label, key]): [string, string, string] => [label, avg(key), `Bolna cost_breakdown, average of ${calls.length} early test calls on the earlier voice settings, at Rs 92 per US dollar`]),
     ['Human agent, per call', `Rs ${config.humanCostPerCallInr} (estimate)`, config.humanCostSource],
     ...[config.humanCostPerCallInr, config.humanCostLowInr].map((human): [string, string, string] => [
       `Saving per call if a human call costs Rs ${human}`,

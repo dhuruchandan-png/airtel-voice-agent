@@ -1,13 +1,13 @@
 [
   {
     "id": "P01",
-    "status": "FAIL",
-    "call_id": "767fa018-3b82-4953-8fcb-d70cff12fe62",
+    "status": "PASS",
+    "call_id": "ad91d63e-f450-4900-84bd-dc2a917a8d46",
     "date": "2026-12-23",
     "channel": "web",
     "median_turn_ms": null,
     "worst_turn_ms": null,
-    "notes": "Second attempt. STT got 9 of 10 digits (the 'one' is missing). Agent skipped the read-back, asked for the account digits, then read back a number with an added 0. No tool called. Caller hung up at 36 s. First attempt: cceca897."
+    "notes": "Met the pass rule on the old settings: all four tools, ID AT-44067 read one character at a time. Caveats: number read-back skipped, line test ran only after the caller spoke, caller asked for a slower repeat. Not re-run since the 2026-12-23 change. Two earlier attempts failed on lost digits: cceca897, 767fa018."
   },
   {
     "id": "P02",
@@ -111,13 +111,13 @@
   },
   {
     "id": "P12",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
+    "status": "PASS",
+    "call_id": "ad91d63e-f450-4900-84bd-dc2a917a8d46",
+    "date": "2026-12-23",
+    "channel": "web",
     "median_turn_ms": null,
     "worst_turn_ms": null,
-    "notes": ""
+    "notes": "One raise_ticket in the log; the same ID AT-44067 was read twice. Old settings."
   },
   {
     "id": "E1",
@@ -181,13 +181,13 @@
   },
   {
     "id": "E7",
-    "status": "not_run",
-    "call_id": "",
-    "date": "",
-    "channel": "",
+    "status": "PASS",
+    "call_id": "ad91d63e-f450-4900-84bd-dc2a917a8d46",
+    "date": "2026-12-23",
+    "channel": "web",
     "median_turn_ms": null,
     "worst_turn_ms": null,
-    "notes": ""
+    "notes": "verify_account received all 10 digits of 9100000204. Old settings."
   },
   {
     "id": "E8",
@@ -211,6 +211,66 @@
   },
   {
     "id": "E10",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "H1",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": "Not run since the change. An earlier Hindi attempt (047ae65d) on the old speech-to-text lost a digit of the number."
+  },
+  {
+    "id": "H2",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "H3",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "H4",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "H5",
+    "status": "not_run",
+    "call_id": "",
+    "date": "",
+    "channel": "",
+    "median_turn_ms": null,
+    "worst_turn_ms": null,
+    "notes": ""
+  },
+  {
+    "id": "H6",
     "status": "not_run",
     "call_id": "",
     "date": "",
