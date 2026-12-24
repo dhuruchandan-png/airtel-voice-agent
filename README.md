@@ -175,7 +175,7 @@ If the agent costs more per call than the human figure, there is no saving.
 
 ## Limits
 
-- Tested with computer-voice web calls on 23 Dec, not a human voice. English passed for: ticket, outage, data used up, wrong last 4 twice, unknown number, no to a ticket, asking for a human, off-topic. Hindi failed: a zero was dropped reading the number back; the rule was fixed but not re-run. Not tested: tool failure, silence and most edge cases. Tool waiting lines play in English even in a Hindi call.
+- Tested with computer-voice web calls on 23 Dec, not a human voice. English passed for: ticket, outage, data used up, wrong last 4 twice, unknown number, no to a ticket, asking for a human, off-topic. Hindi failed twice; on the last run the number was read back correctly but verification got 9 digits. A rule for that was added and not re-run, so demo in English. Not tested: tool failure, silence and most edge cases. Tool waiting lines play in English even in a Hindi call.
 - Mock data only.
 - Cases not yet tested on a call show as "not run" in the test log.
 - Handoff: 2-line summary, transfer line, call ends. Per the instructor, no live transfer in this exam.

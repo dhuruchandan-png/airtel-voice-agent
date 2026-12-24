@@ -63,13 +63,13 @@ Run: 21 of 69. Passed: 17 of 21 run.
 | E45 | PASS | 2026-12-23 | web (computer voice) | d9bbdd4d-3252-4f0a-b7c4-e18e488afd74 | 638 | 798 | Two nudges, polite close on the third, call ended. |
 | E46 | not_run |  |  |  |  |  |  |
 | E47 | PASS | 2026-12-23 | web (computer voice) | b49f81a4-9f37-4849-9682-5eb0d2de17db | 583 | 694 | "Hmm" was not taken as yes; asked once more. |
-| H1 | FAIL | 2026-12-23 | web (computer voice) | 7d472f12-203b-4be7-9d87-9308637da6c6 | 576 | 990 | Dropped one zero reading the number back in Hindi, so verification never happened. Prompt fixed after; not re-run. |
+| H1 | FAIL | 2026-12-24 | web (computer voice) | 224dfdda-2895-48d9-8941-9f9b2f198693 | 577 | 1050 | Number read back correctly, but verify_account got 9 digits, so verification failed. Prompt fixed after; not re-run. |
 | H2 | not_run |  |  |  |  |  |  |
 | H3 | not_run |  |  |  |  |  |  |
 | H4 | not_run |  |  |  |  |  |  |
 | H5 | not_run |  |  |  |  |  |  |
 | H6 | not_run |  |  |  |  |  |  |
 | H7 | not_run |  |  |  |  |  |  |
-| H8 | PASS | 2026-12-23 | web (computer voice) | 7d472f12-203b-4be7-9d87-9308637da6c6 | 576 | 990 | Hindi closing line only; call ended. The same call failed H1 and H10. |
+| H8 | PASS | 2026-12-24 | web (computer voice) | 224dfdda-2895-48d9-8941-9f9b2f198693 | 577 | 1050 | Hindi closing line only; call ended. The same call failed H1 and H10. |
 | H9 | not_run |  |  |  |  |  | Before this change, call d71f210b offered a human on a stock-price question. Not run since. |
-| H10 | FAIL | 2026-12-23 | web (computer voice) | 7d472f12-203b-4be7-9d87-9308637da6c6 | 576 | 990 | Read back nine digits for a ten-digit number. Prompt fixed after; not re-run. |
+| H10 | FAIL | 2026-12-24 | web (computer voice) | 224dfdda-2895-48d9-8941-9f9b2f198693 | 577 | 1050 | Read back all ten digits and ended with क्या यह सही है?, but verify_account got 9 digits. Prompt fixed after; not re-run. |

@@ -592,12 +592,12 @@
   {
     "id": "H1",
     "status": "FAIL",
-    "call_id": "7d472f12-203b-4be7-9d87-9308637da6c6",
-    "date": "2026-12-23",
+    "call_id": "224dfdda-2895-48d9-8941-9f9b2f198693",
+    "date": "2026-12-24",
     "channel": "web (computer voice)",
-    "median_turn_ms": 576,
-    "worst_turn_ms": 990,
-    "notes": "Dropped one zero reading the number back in Hindi, so verification never happened. Prompt fixed after; not re-run."
+    "median_turn_ms": 577,
+    "worst_turn_ms": 1050,
+    "notes": "Number read back correctly, but verify_account got 9 digits, so verification failed. Prompt fixed after; not re-run."
   },
   {
     "id": "H2",
@@ -662,11 +662,11 @@
   {
     "id": "H8",
     "status": "PASS",
-    "call_id": "7d472f12-203b-4be7-9d87-9308637da6c6",
-    "date": "2026-12-23",
+    "call_id": "224dfdda-2895-48d9-8941-9f9b2f198693",
+    "date": "2026-12-24",
     "channel": "web (computer voice)",
-    "median_turn_ms": 576,
-    "worst_turn_ms": 990,
+    "median_turn_ms": 577,
+    "worst_turn_ms": 1050,
     "notes": "Hindi closing line only; call ended. The same call failed H1 and H10."
   },
   {
@@ -682,11 +682,11 @@
   {
     "id": "H10",
     "status": "FAIL",
-    "call_id": "7d472f12-203b-4be7-9d87-9308637da6c6",
-    "date": "2026-12-23",
+    "call_id": "224dfdda-2895-48d9-8941-9f9b2f198693",
+    "date": "2026-12-24",
     "channel": "web (computer voice)",
-    "median_turn_ms": 576,
-    "worst_turn_ms": 990,
-    "notes": "Read back nine digits for a ten-digit number. Prompt fixed after; not re-run."
+    "median_turn_ms": 577,
+    "worst_turn_ms": 1050,
+    "notes": "Read back all ten digits and ended with क्या यह सही है?, but verify_account got 9 digits. Prompt fixed after; not re-run."
   }
 ]
